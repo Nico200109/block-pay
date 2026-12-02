@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block&amp;Pay – Le jeu : attendre ou bloquer ?</title>
+  <meta name="description" content="Le jeu Block&Pay : le prix d'un article baisse en direct, un robot guette. Attendre encore… ou bloquer maintenant ? C'est un jeu, aucun achat réel.">
+  <meta property="og:title" content="Le jeu Block&Pay : tu attends ou tu bloques ?">
+  <meta property="og:description" content="Le prix baisse en direct, un robot guette. Bloque au prix qui te convient. C'est un jeu, aucun achat réel.">
+  <meta property="og:url" content="https://blockandpay.fr/jeu/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://blockandpay.fr/images/partage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { font-synthesis: none; }
+    :root {
+      /* Charte Block&Pay : version étiquette (comme l'accueil) */
+      --noir: #141414; --creme: #F6F0E4; --kraft: #D9C4A0; --rouge: #C8202A; --gris: #9a9388; --gris-f: #4a4339; --ligne: #3a3a3a;
+      --font-t: 'Archivo Black', 'Arial Black', Inter, sans-serif; --font-m: 'Courier Prime', 'Courier New', monospace; --font-b: 'Inter', Arial, sans-serif;
+    }
+    html, body { background: var(--noir); }
+    body { font: 400 16px/1.5 var(--font-b); color: var(--creme); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    .kraft { background-color: var(--kraft); color: var(--noir);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .preview { background: var(--creme); color: var(--noir); font: 700 12px var(--font-m); text-align: center; padding: 6px 12px; }
+    header { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 480px; margin: 0 auto; padding: 14px 16px 0; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font: 400 18px var(--font-t); text-decoration: none; color: var(--creme); }
+    .logo b { color: var(--rouge); font-weight: 400; }
+    .logo svg { width: 38px; height: 28px; flex: none; }
+    .header-tag { font: 700 12px var(--font-m); color: var(--rouge); letter-spacing: .04em; text-transform: uppercase; }
+    main { flex: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 14px 16px 24px; }
+    h1 { font: 400 clamp(30px, 9vw, 44px)/.95 var(--font-t); text-transform: uppercase; letter-spacing: -.02em; margin: 6px 0 14px; }
+    h1 span { display: block; color: var(--rouge); }
+    h2 { font: 400 clamp(22px, 6vw, 28px)/1 var(--font-t); text-transform: uppercase; letter-spacing: -.01em; }
+    .notice { border: 1.5px dashed var(--gris); padding: 7px 10px; font: 400 13px/1.35 var(--font-m); color: var(--creme); text-align: center; }
+    .notice b { font-weight: 700; }
+
+    /* Écran 1 : choix */
+    .rules { list-style: none; margin: 12px 0 16px; font-size: .9rem; color: var(--creme); }
+    .rules li { padding: 3px 0 3px 28px; position: relative; }
+    .rules li::before { content: attr(data-n); position: absolute; left: 0; top: 4px; width: 19px; height: 19px;
+      background: var(--rouge); color: #fff; font: 400 11px/19px var(--font-t); text-align: center; }
+    .rules b { font-weight: 800; }
+    .pick { padding: 16px 14px 14px; }
+    .pick label { display: block; font: 700 12px var(--font-m); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    .pick select { width: 100%; padding: 12px 40px 12px 12px; font: 400 16px var(--font-t); text-transform: uppercase; color: var(--noir); background-color: var(--creme);
+      border: 0; border-radius: 0; appearance: none; -webkit-appearance: none; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141414' stroke-width='2.4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px; }
+    .pick select:focus { outline: 3px solid var(--rouge); outline-offset: -3px; }
+    .pick .prev { display: flex; gap: 14px; align-items: center; margin: 14px 0; }
+    .pick .prev .pol { background: #fff; padding: 4px 4px 12px; box-shadow: 0 3px 8px rgba(0,0,0,.25); transform: rotate(-3deg); flex: none; }
+    .pick .prev img { width: 74px; height: 74px; object-fit: contain; display: block; background: #fff; }
+    .pick .prev .cat { font: 700 11px var(--font-m); letter-spacing: .08em; text-transform: uppercase; }
+    .pick .prev .name { font: 800 15px/1.25 var(--font-b); margin: 2px 0 4px; }
+    .pick .prev .from { font: 400 14px var(--font-m); }
+    .pick .prev .from b { font-weight: 700; font-size: 18px; }
+
+    .btn { display: block; width: 100%; text-align: center; font: 400 15px var(--font-t); text-transform: uppercase; letter-spacing: .04em;
+      padding: 15px; text-decoration: none; border: 0; cursor: pointer; }
+    .btn:disabled { cursor: default; opacity: .55; }
+    .rouge { background: var(--rouge); color: #fff; }
+    .creme { background: var(--creme); color: var(--noir); }
+    .ligne { background: transparent; color: var(--creme); border: 1.5px solid var(--creme); }
+    @media (hover: hover) {
+      .rouge:hover:not(:disabled) { background: #a8161f; }
+      .creme:hover { background: #fff; }
+      .ligne:hover { background: var(--creme); color: var(--noir); }
+    }
+
+    /* Écran 2 : partie */
+    .card { position: relative; padding: 14px 14px 16px; }
+    .pola { background: #fff; padding: 6px 6px 18px; box-shadow: 0 4px 12px rgba(0,0,0,.3); transform: rotate(-2deg); width: fit-content; max-width: 78%; margin: 0 auto -10px; position: relative; z-index: 1; }
+    .pola img { display: block; height: min(30vh, 260px); width: min(62vw, 280px); object-fit: contain; background: #fff; }
+    .tag { position: relative; z-index: 2; background: var(--creme); color: var(--noir); padding: 14px 14px 12px 36px;
+      clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%); }
+    .hole { position: absolute; left: 13px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--noir); }
+    .tag-cat { font: 700 11px var(--font-m); letter-spacing: .08em; text-transform: uppercase; }
+    .tag-name { font: 800 15px/1.25 var(--font-b); margin: 2px 0 4px; }
+    .olds { min-height: 22px; display: flex; gap: 10px; align-items: baseline; }
+    .old { font: 400 15px var(--font-m); color: #666; position: relative; }
+    .old:not(:empty)::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 3px; background: var(--rouge); border-radius: 2px; transform: rotate(-4deg); }
+    .pct { font: 700 15px var(--font-m); color: var(--rouge); }
+    .price { font: 700 clamp(38px, 11vw, 52px)/1 var(--font-m); letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .bar { height: 6px; background: rgba(20,20,20,.15); margin: 10px 0 4px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 100%; background: var(--noir); transform-origin: left; }
+    .bar-legend { display: flex; justify-content: space-between; font: 400 12px var(--font-m); color: var(--gris-f); }
+    .stamp { position: absolute; right: 12px; bottom: 34px; font: 400 17px var(--font-t); color: var(--rouge); border: 3px solid var(--rouge);
+      padding: 2px 9px; letter-spacing: .12em; transform: rotate(-10deg) scale(1.4); opacity: 0; transition: opacity .12s, transform .12s; pointer-events: none; }
+    .tag.bloque .stamp { opacity: 1; transform: rotate(-10deg) scale(1); }
+    .robot { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 7px 12px; border: 1.5px dashed var(--gris); font-size: .84rem; }
+    .robot .ico { font-size: 1.25rem; }
+    .robot b { font-weight: 800; }
+    .robot .badge { margin-left: auto; font: 700 11px var(--font-m); letter-spacing: .06em; border: 1.5px solid var(--creme); padding: 2px 6px; white-space: nowrap; }
+    #p-lock { margin-top: 10px; font-size: 17px; padding: 16px; }
+    .countdown { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      background: rgba(20,20,20,.88); color: var(--creme); text-align: center; }
+    .countdown .n { font: 400 88px/1 var(--font-t); color: var(--rouge); }
+    .countdown p { font: 700 15px var(--font-m); margin-top: 8px; }
+    #s-play .notice { padding: 4px 10px; font-size: 12px; margin-bottom: 8px; flex: none; }
+
+    /* Pendant la partie : la page fait exactement la hauteur de l'écran, sans défilement */
+    body.playing { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+    body.playing header { padding-top: 10px; }
+    body.playing footer { display: none; }
+    body.playing main { display: flex; flex-direction: column; min-height: 0; padding-top: 8px; padding-bottom: 12px; }
+    body.playing #s-play { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    body.playing .card { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+    body.playing .pola { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+    body.playing .pola img { flex: 0 1 auto; min-height: 50px; }
+    body.playing .tag, #s-play .robot, #p-lock { flex: none; }
+    @media (max-height: 700px) {
+      body.playing .price { font-size: 36px; }
+      body.playing .card { padding-top: 10px; padding-bottom: 12px; }
+      body.playing .bar { margin: 6px 0 3px; }
+      #s-play .robot { margin-top: 8px; padding: 5px 10px; font-size: .78rem; }
+      #p-lock { margin-top: 8px; padding: 13px; }
+    }
+
+    /* Écran 3 : résultat */
+    .result { text-align: center; padding: 6px 0 2px; }
+    .result .kicker { font: 700 13px var(--font-m); letter-spacing: .08em; text-transform: uppercase; color: var(--rouge); }
+    .result .big { font: 400 clamp(30px, 9vw, 42px)/.95 var(--font-t); text-transform: uppercase; letter-spacing: -.02em; margin-top: 6px; }
+    .result .sub { font-size: .92rem; margin-top: 8px; color: var(--creme); }
+    .won { padding: 16px 14px; margin-top: 16px; text-align: left; }
+    .won .row-w { display: flex; gap: 12px; align-items: center; }
+    .won .row-w img { width: 52px; height: 52px; object-fit: contain; background: #fff; flex: none; }
+    .won .price { font-size: 34px; margin-top: 4px; }
+    .won .stamp { opacity: 1; transform: rotate(-10deg); bottom: 12px; }
+    .won .note { font: 400 12px var(--font-m); color: var(--gris-f); margin-top: 8px; padding-right: 120px; }
+    .btns { display: grid; gap: 10px; margin-top: 16px; }
+
+    /* Questionnaire */
+    form.quiz { background: var(--creme); color: var(--noir); padding: 18px 14px 18px; margin-top: 18px; text-align: left; }
+    .quiz .intro { font: 400 13px var(--font-m); color: var(--gris-f); margin: 6px 0 4px; }
+    .q { border: 0; margin-top: 16px; }
+    .q legend, .q > label.lab { font: 800 15px var(--font-b); margin-bottom: 8px; display: block; }
+    .q legend small, .q label.lab small { font-weight: 400; color: var(--gris-f); }
+    .stars { display: flex; gap: 6px; }
+    .stars label { flex: 1; }
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt span { display: block; border: 1.5px solid var(--noir); background: transparent; padding: 9px 8px; text-align: center; font: 600 14px var(--font-b); cursor: pointer; user-select: none; }
+    .stars .opt span { font: 700 18px var(--font-m); padding: 9px 0; }
+    .opt input:checked + span { background: var(--noir); color: var(--creme); }
+    .opt input:focus-visible + span { outline: 2px solid var(--rouge); outline-offset: 1px; }
+    .scale-legend { display: flex; justify-content: space-between; font: 400 12px var(--font-m); color: var(--gris-f); margin-top: 4px; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row .opt { flex: 1 1 auto; }
+    .quiz textarea, .quiz input[type=email] { width: 100%; padding: 12px; font: 400 16px var(--font-m); border: 1.5px solid var(--noir); background: #fff; color: var(--noir); border-radius: 0; }
+    .quiz textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
+    .quiz textarea:focus, .quiz input[type=email]:focus { outline: 3px solid var(--rouge); outline-offset: -3px; }
+    .consent-box { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: .8rem; }
+    .consent-box input { margin-top: 3px; width: 17px; height: 17px; flex: none; accent-color: var(--noir); }
+    .quiz .msg { margin-top: 10px; font-size: .88rem; font-weight: 600; min-height: 1.2em; }
+    .quiz .msg.err { color: var(--rouge); }
+    .quiz .send { margin-top: 12px; }
+    .hp { position: absolute; left: -9999px; }
+    .thanks { margin-top: 20px; text-align: center; }
+    .thanks p { font-size: .92rem; margin-top: 8px; }
+    .share-preview { margin-top: 14px; background: var(--creme); color: var(--noir); padding: 12px 14px; font: 400 14px/1.45 var(--font-m); text-align: left; }
+    .copied { font: 700 13px var(--font-m); color: #5fd08a; min-height: 1.2em; margin-top: 6px; text-align: center; }
+
+    .linklike { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+    .more { margin-top: 18px; text-align: center; font: 700 13px var(--font-m); }
+    .more a { color: var(--rouge); text-decoration: none; }
+    footer { text-align: center; padding: 18px 16px 26px; font-size: 12px; color: var(--gris); }
+    footer button { color: inherit; }
+    dialog { max-width: 560px; width: calc(100% - 32px); border: 0; padding: 26px; margin: auto; background: var(--creme); color: var(--noir); text-align: left; }
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+    dialog h3 { font: 400 22px var(--font-t); text-transform: uppercase; margin-bottom: 12px; }
+    dialog p { font-size: .9rem; margin-bottom: 10px; }
+    dialog .close { margin-top: 8px; background: var(--noir); color: var(--creme); border: 0; padding: 10px 18px; font: 400 13px var(--font-t); text-transform: uppercase; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { .stamp { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="preview" id="preview-banner" hidden>Aperçu de test : les données de cette page sont marquées « test » dans Firebase.</div>
+  <header>
+    <a class="logo" href="/" aria-label="Block&amp;Pay"><svg viewBox="0 0 54 40" aria-hidden="true"><path d="M14 3 H51 V37 H14 L2 20 Z" fill="#F6F0E4"/><circle cx="11" cy="20" r="3.2" fill="#141414"/><text x="20" y="30" font-family="Archivo Black, Arial Black, sans-serif" font-size="24" fill="#141414">B</text><path d="M33 31 L49 9" stroke="#C8202A" stroke-width="4" stroke-linecap="round"/></svg><span>BLOCK<b>&amp;</b>PAY</span></a>
+    <span class="header-tag">Le jeu</span>
+  </header>
+
+  <main>
+    <!-- ========== ÉCRAN 1 : CHOIX DE L'ARTICLE ========== -->
+    <section id="s-choose">
+      <h1>Le prix baisse.<span>Vous décidez quand bloquer.</span></h1>
+      <p class="notice"><b>C'est un jeu : aucun achat réel.</b> Articles d'exemple.</p>
+      <ol class="rules">
+        <li data-n="1">Le prix baisse de <b>0,05 € toutes les 0,2 s</b>, comme sur le vrai site.</li>
+        <li data-n="2">Un <b>robot</b> 🤖 bloquera à un prix choisi en secret.</li>
+        <li data-n="3">Bloquez <b>au prix qui vous convient</b>, avant lui.</li>
+      </ol>
+      <div class="pick kraft">
+        <div class="theme">
+          <label for="theme">Choisissez un thème</label>
+          <select id="theme"></select>
+        </div>
+        <div class="prev">
+          <div class="pol"><img id="c-img" alt=""></div>
+          <div><p class="cat">Article unique · exemple</p><p class="name" id="c-name"></p><p class="from">Départ <b id="c-dep"></b> · mini <span id="c-min"></span></p></div>
+        </div>
+        <button type="button" class="btn rouge" id="btn-play">Lancer le jeu</button>
+      </div>
+    </section>
+
+    <!-- ========== ÉCRAN 2 : PARTIE ========== -->
+    <section id="s-play" hidden>
+      <p class="notice"><b>Jeu</b> · aucun achat réel</p>
+      <div class="card kraft">
+        <div class="pola"><img class="photo" id="p-img" alt=""></div>
+        <div class="tag" id="p-tag">
+          <span class="hole"></span>
+          <div class="tag-cat"><span id="p-cat"></span> · Article d'exemple</div>
+          <p class="tag-name" id="p-name"></p>
+          <div class="olds"><span class="old" id="p-old"></span><span class="pct" id="p-pct"></span></div>
+          <div class="price" id="p-price" aria-live="off"></div>
+          <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
+          <div class="bar-legend"><span id="p-elapsed">0 s</span><span id="p-min"></span></div>
+          <div class="stamp" id="p-stamp" aria-hidden="true">BLOQUÉ</div>
+        </div>
+        <div class="countdown" id="p-count"><span class="n" id="p-count-n">3</span><p>Le prix va baisser…</p></div>
+      </div>
+      <div class="robot"><span class="ico" aria-hidden="true">🤖</span><span><b>Robot</b> : il bloquera à son prix secret.</span><span class="badge">ROBOT · FICTIF</span></div>
+      <button class="btn rouge" id="p-lock" disabled>Bloquer ce prix</button>
+    </section>
+
+    <!-- ========== ÉCRAN 3 : RÉSULTAT ========== -->
+    <section id="s-result" hidden>
+      <!-- Gagné -->
+      <div class="result win" id="r-win" hidden>
+        <p class="kicker">Bravo</p>
+        <p class="big">Article remporté !</p>
+        <p class="sub" id="r-sub"></p>
+        <div class="won kraft">
+          <div class="tag">
+            <span class="hole"></span>
+            <div class="row-w"><img id="r-img" alt=""><div><p class="tag-name" id="r-name"></p><div class="price" id="r-price"></div></div></div>
+            <p class="note">C'est un jeu : rien à payer, aucun article envoyé.</p>
+            <div class="stamp" aria-hidden="true">BLOQUÉ</div>
+          </div>
+        </div>
+      </div>
+      <!-- Perdu -->
+      <div class="result lose" id="r-lose" hidden>
+        <p class="kicker">Trop tard</p>
+        <p class="big">Le robot 🤖 a bloqué avant vous</p>
+        <p class="sub" id="r-lose-sub"></p>
+        <p class="sub">Sur Block&amp;Pay, c'est pareil : le premier qui clique l'emporte.</p>
+      </div>
+
+      <!-- Questionnaire -->
+      <form class="quiz" id="quiz" novalidate hidden>
+        <h2>Votre avis compte</h2>
+        <p class="intro">5 questions, 1 minute. Elles nous aident à préparer le vrai site.</p>
+
+        <fieldset class="q">
+          <legend>1. Comment avez-vous trouvé le jeu ?</legend>
+          <div class="stars" role="radiogroup">
+            <label class="opt"><input type="radio" name="note" value="1"><span>1</span></label>
+            <label class="opt"><input type="radio" name="note" value="2"><span>2</span></label>
+            <label class="opt"><input type="radio" name="note" value="3"><span>3</span></label>
+            <label class="opt"><input type="radio" name="note" value="4"><span>4</span></label>
+            <label class="opt"><input type="radio" name="note" value="5"><span>5</span></label>
+          </div>
+          <div class="scale-legend"><span>Pas du tout</span><span>J'ai adoré</span></div>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend>2. Achèteriez-vous pour de vrai sur Block&amp;Pay ?</legend>
+          <div class="row">
+            <label class="opt"><input type="radio" name="acheterait" value="oui"><span>Oui</span></label>
+            <label class="opt"><input type="radio" name="acheterait" value="peut-etre"><span>Peut-être</span></label>
+            <label class="opt"><input type="radio" name="acheterait" value="non"><span>Non</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend>3. Qu'est-ce qui vous a gêné ? <small>(plusieurs choix possibles)</small></legend>
+          <div class="row">
+            <label class="opt"><input type="checkbox" name="gene" value="trop-lent"><span>Ça baisse trop lentement</span></label>
+            <label class="opt"><input type="checkbox" name="gene" value="trop-rapide"><span>Ça baisse trop vite</span></label>
+            <label class="opt"><input type="checkbox" name="gene" value="robot"><span>Le robot</span></label>
+            <label class="opt"><input type="checkbox" name="gene" value="pas-clair"><span>Pas clair</span></label>
+            <label class="opt"><input type="checkbox" name="gene" value="rien"><span>Rien</span></label>
+          </div>
+          <textarea id="q-gene-txt" maxlength="500" placeholder="Autre chose ? (facultatif)"></textarea>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend>4. Quels articles aimeriez-vous trouver ? <small>(plusieurs choix possibles)</small></legend>
+          <div class="row">
+            <label class="opt"><input type="checkbox" name="cat" value="vintage"><span>Vintage</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="sneakers"><span>Sneakers</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="collectors"><span>Collectors</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="bijoux"><span>Bijoux</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="autre"><span>Autre</span></label>
+          </div>
+        </fieldset>
+
+        <div class="q">
+          <label class="lab" for="q-email">5. Être prévenu de la première vraie vente ? <small>(facultatif)</small></label>
+          <input type="email" id="q-email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" maxlength="200">
+          <label class="consent-box"><input type="checkbox" id="q-consent"><span>J'accepte que Block&amp;Pay utilise mon e-mail uniquement pour me prévenir de ses ventes. Désinscription sur simple demande. <button type="button" class="linklike" onclick="openDlg('dlg-privacy')">En savoir plus</button></span></label>
+        </div>
+        <input type="text" class="hp" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p class="msg" id="q-msg" role="status"></p>
+        <button type="submit" class="btn rouge send" id="q-send">Envoyer mon avis</button>
+      </form>
+
+      <!-- Après le questionnaire (ou s'il a déjà été rempli) -->
+      <div class="thanks" id="after" hidden>
+        <h2 id="after-title">Merci pour votre avis !</h2>
+        <p id="after-text">Il nous aide à préparer la première vraie vente.</p>
+      </div>
+
+      <div id="share-block" hidden>
+        <div class="share-preview" id="share-text"></div>
+        <div class="btns" style="margin-top:10px">
+          <button class="btn rouge" id="btn-share">Partager mon résultat</button>
+        </div>
+        <p class="copied" id="share-msg" role="status"></p>
+      </div>
+
+      <div class="btns">
+        <button class="btn creme" id="btn-opinion" hidden>Donner mon avis</button>
+        <button class="btn ligne" id="btn-replay">Rejouer</button>
+      </div>
+      <p class="more"><a href="/go/">Être prévenu de la première vraie vente →</a></p>
+    </section>
+  </main>
+
+  <footer>
+    Jeu Block&amp;Pay · aucun achat réel · © 2026 Block&amp;Pay<br>
+    <button type="button" class="linklike" onclick="openDlg('dlg-legal')">Mentions légales</button> ·
+    <button type="button" class="linklike" onclick="openDlg('dlg-privacy')">Confidentialité</button> ·
+    <a href="mailto:contact@blockandpay.fr">contact@blockandpay.fr</a>
+  </footer>
+
+  <dialog id="dlg-legal">
+    <h3>Mentions légales</h3>
+    <p><strong>Éditeur du site :</strong> Nicolas Butez — Block&amp;Pay<br>Contact : contact@blockandpay.fr</p>
+    <p><strong>Directeur de la publication :</strong> Nicolas Butez</p>
+    <p><strong>Hébergement :</strong> GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>
+      Données : Google Firebase (Google Ireland Ltd., Dublin, Irlande), serveurs en Europe.</p>
+    <p><strong>Le jeu :</strong> c'est une simulation gratuite. Aucun achat, aucun paiement, aucun article envoyé. Les articles et leurs prix sont des exemples. Le robot est un programme : ce n'est pas un vrai acheteur. Le prix baisse à la vitesse réelle du site (−0,05 € toutes les 200 ms).</p>
+    <button class="close" onclick="this.closest('dialog').close()">Fermer</button>
+  </dialog>
+
+  <dialog id="dlg-privacy">
+    <h3>Confidentialité</h3>
+    <p><strong>Pendant le jeu :</strong> nous enregistrons de façon anonyme le déroulement de chaque partie (article choisi, prix bloqué, gagnant joueur ou robot, type d'appareil) et vos réponses au questionnaire, pour améliorer Block&amp;Pay. Aucun nom, aucun cookie publicitaire, aucun outil de suivi externe.</p>
+    <p><strong>Votre e-mail :</strong> seulement si vous le laissez et cochez la case. Il sert uniquement à vous prévenir des ventes Block&amp;Pay. Base légale : votre consentement.</p>
+    <p><strong>Conservation :</strong> au plus 12 mois, puis suppression, sauf si vous créez un compte.</p>
+    <p><strong>Destinataires :</strong> uniquement Block&amp;Pay. Stockage chez Google Firebase (serveurs en Europe). Aucune revente.</p>
+    <p><strong>Vos droits :</strong> accès, rectification, suppression, retrait du consentement, sur simple e-mail à contact@blockandpay.fr. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    <button class="close" onclick="this.closest('dialog').close()">Fermer</button>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script>
+  (function () {
+    // ✏️ ARTICLES D'EXEMPLE : modifier ici (prix en euros, image dans /images).
+    // Un article par thème du menu déroulant. Au vrai rythme (0,25 €/s), 30 € de baisse = 2 min au plus.
+    var ARTICLES = [
+      { id: 'veste-jean', theme: 'Vintage', nom: "Veste en jean Levi's 501 · Années 90", cat: 'Vintage', img: '/images/veste-jean.webp',
+        depart: 49, mini: 25, partage: 'une veste en jean' },
+      { id: 'nike-dunk', theme: 'Sneakers', nom: 'Nike Dunk Low · Panda', cat: 'Sneakers', img: '/images/nike-dunk.jpg',
+        depart: 99, mini: 69, partage: 'une paire de Nike Dunk' },
+      { id: 'figurine-link', theme: 'Collection', nom: 'Figurine Link · Legend of Zelda', cat: 'Collection', img: '/images/figurine-link.jpg',
+        depart: 59, mini: 35, partage: 'une figurine Link' },
+      { id: 'bague', theme: 'Bijoux', nom: 'Bague chevalière · Argent massif', cat: 'Bijoux', img: '/images/bague.jpg',
+        depart: 45, mini: 22, partage: 'une bague en argent' }
+    ];
+    var PAS = 0.05, INTERVALLE = 200; // vrai rythme du site
+    var SITE = 'blockandpay.fr/jeu';
+
+    // Aperçu (hors blockandpay.fr) : les données sont marquées test:true
+    var host = location.hostname;
+    var ENLIGNE = host === 'blockandpay.fr' || host === 'www.blockandpay.fr';
+    var BASE = ENLIGNE ? '/' : (location.pathname.replace(/jeu\/(index\.html)?$/, '') || '/');
+    if (!ENLIGNE) document.getElementById('preview-banner').hidden = false;
+    // En aperçu, les chemins d'images sont relatifs au dossier du site
+    ARTICLES.forEach(function (a) { a.src = ENLIGNE ? a.img : BASE + a.img.replace(/^\//, ''); });
+    document.querySelectorAll('a[href="/"], a[href="/go/"]').forEach(function (a) { if (!ENLIGNE) a.href = BASE + a.getAttribute('href').replace(/^\//, ''); });
+
+    // ---------- Firebase (même projet que le reste du site) ----------
+    var db = null;
+    try {
+      firebase.initializeApp({
+        apiKey: "AIzaSyApJMMo39Hq3TsnS1_hbeX4Y9ZW03kHI2k",
+        authDomain: "clicwin-856cb.firebaseapp.com",
+        databaseURL: "https://clicwin-856cb-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "clicwin-856cb",
+        storageBucket: "clicwin-856cb.firebasestorage.app",
+        messagingSenderId: "572637939152",
+        appId: "1:572637939152:web:0d2ca138d70c6ce0f725d5"
+      });
+      db = firebase.database();
+    } catch (e) { db = null; }
+    function TS() { return firebase.database.ServerValue.TIMESTAMP; }
+    function log(what, p) { if (!ENLIGNE && window.console) console.info('[jeu]', what, p || ''); return p; }
+    function save(ref, data, update) {
+      if (!db) return Promise.reject(new Error('firebase indisponible'));
+      var r = update ? ref.update(data) : ref.set(data);
+      return r.then(function () { log('enregistré', ref.toString()); }, function (e) { log('REFUSÉ', ref.toString() + ' → ' + e.message); throw e; });
+    }
+    var appareil = (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 'mobile' : 'ordi';
+
+    // ---------- Utilitaires ----------
+    function $(id) { return document.getElementById(id); }
+    function euros(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
+    function eurosCourt(v) { return (Math.round(v * 100) % 100 === 0 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')) + ' €'; }
+    function show(id) { ['s-choose', 's-play', 's-result'].forEach(function (s) { $(s).hidden = s !== id; }); document.body.classList.toggle('playing', id === 's-play'); window.scrollTo(0, 0); }
+    var avisDonne = false; try { avisDonne = localStorage.getItem('bp_jeu_avis') === '1'; } catch (e) {}
+
+    // ---------- Écran 1 : cartes de choix ----------
+    var sel = $('theme'), choisi = ARTICLES[0];
+    ARTICLES.forEach(function (a, i) { var o = document.createElement('option'); o.value = i; o.textContent = a.theme; sel.appendChild(o); });
+    function apercu() {
+      choisi = ARTICLES[+sel.value] || ARTICLES[0];
+      $('c-img').src = choisi.src; $('c-img').alt = choisi.nom; $('c-name').textContent = choisi.nom;
+      $('c-dep').textContent = eurosCourt(choisi.depart); $('c-min').textContent = eurosCourt(choisi.mini);
+    }
+    sel.addEventListener('change', apercu); apercu();
+    $('btn-play').addEventListener('click', function () { start(choisi); });
+
+    // ---------- Écran 2 : partie ----------
+    var partie = null, timer = null;
+    function prixA(t) { // prix après t ms
+      var pas = Math.floor(t / INTERVALLE);
+      return Math.max(partie.a.mini, Math.round((partie.a.depart - pas * PAS) * 100) / 100);
+    }
+    function start(a) {
+      // Prix secret du robot : entre 15 % et 85 % de la baisse totale, arrondi aux 0,05 €
+      var range = a.depart - a.mini;
+      var r = a.depart - range * (0.15 + Math.random() * 0.70);
+      r = Math.round(r * 20) / 20;
+      partie = { a: a, robot: r, t0: 0, fini: false, ref: db ? db.ref('jeu/parties').push() : null };
+      $('p-img').src = a.src; $('p-img').alt = a.nom;
+      $('p-name').textContent = a.nom; $('p-cat').textContent = a.cat;
+      $('p-old').textContent = ''; $('p-pct').textContent = '';
+      $('p-price').textContent = euros(a.depart);
+      $('p-min').textContent = 'Minimum ' + eurosCourt(a.mini);
+      $('p-elapsed').textContent = '0 s';
+      $('p-bar').style.transform = 'scaleX(1)';
+      $('p-lock').disabled = true;
+      $('p-tag').classList.remove('bloque'); $('p-stamp').textContent = 'BLOQUÉ';
+      $('p-count').hidden = false;
+      show('s-play');
+      if (partie.ref) save(partie.ref, { article: a.id, depart: a.depart, mini: a.mini, prixRobot: r, appareil: appareil, debut: TS(), test: !ENLIGNE }).catch(function () {});
+      var n = 3; $('p-count-n').textContent = n;
+      var cd = setInterval(function () {
+        n--;
+        if (n > 0) { $('p-count-n').textContent = n; return; }
+        clearInterval(cd);
+        $('p-count').hidden = true;
+        $('p-lock').disabled = false;
+        partie.t0 = performance.now();
+        tick(); timer = setInterval(tick, 50);
+      }, 800);
+    }
+    function tick() {
+      if (!partie || partie.fini) return;
+      var t = performance.now() - partie.t0;
+      var p = prixA(t), a = partie.a;
+      $('p-price').textContent = euros(p);
+      if (Math.round((1 - p / a.depart) * 100) >= 1) {
+        $('p-old').textContent = eurosCourt(a.depart);
+        $('p-pct').textContent = '−' + Math.round((1 - p / a.depart) * 100) + ' %';
+      }
+      $('p-bar').style.transform = 'scaleX(' + Math.max(0, (p - a.mini) / (a.depart - a.mini)) + ')';
+      $('p-elapsed').textContent = Math.floor(t / 1000) + ' s';
+      if (p <= partie.robot + 1e-9) finish('robot', partie.robot, t);
+    }
+    $('p-lock').addEventListener('click', function () {
+      if (!partie || partie.fini || !partie.t0) return;
+      var t = performance.now() - partie.t0;
+      finish('joueur', prixA(t), t);
+    });
+    function finish(gagnant, prix, t) {
+      partie.fini = true; clearInterval(timer);
+      partie.gagnant = gagnant; partie.prix = prix;
+      var a = partie.a;
+      var baisse = Math.round((a.depart - prix) / (a.depart - a.mini) * 100); // % de la baisse parcourue
+      if (partie.ref) save(partie.ref, { fin: TS(), gagnant: gagnant, prixBloque: prix, secondes: Math.round(t / 100) / 10, baisseParcourue: baisse }, true).catch(function () {});
+      $('p-lock').disabled = true;
+      $('p-stamp').textContent = gagnant === 'joueur' ? 'BLOQUÉ' : 'ROBOT';
+      $('p-tag').classList.add('bloque');
+      setTimeout(showResult, 1100);
+    }
+
+    // ---------- Écran 3 : résultat ----------
+    function texteDePartage() {
+      return "J'ai remporté " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + ", au prix qui me convenait 😎 Et toi, tu attends ou tu bloques ? " + SITE;
+    }
+    function showResult() {
+      var a = partie.a, win = partie.gagnant === 'joueur';
+      $('r-win').hidden = !win; $('r-lose').hidden = win;
+      if (win) {
+        $('r-price').textContent = euros(partie.prix);
+        $('r-sub').textContent = 'Au prix qui vous convenait. Départ ' + eurosCourt(a.depart) + ', le robot attendait encore.';
+        $('r-img').src = a.src; $('r-name').textContent = a.nom;
+        $('share-text').textContent = texteDePartage();
+      } else {
+        $('r-lose-sub').textContent = 'Il a bloqué cet article à ' + euros(partie.prix) + '.';
+      }
+      $('share-msg').textContent = '';
+      $('quiz').hidden = !(win && !avisDonne);
+      $('btn-opinion').hidden = win || avisDonne;
+      $('after').hidden = true;
+      $('share-block').hidden = !(win && avisDonne);
+      $('btn-replay').textContent = win ? 'Rejouer' : 'Retenter ma chance';
+      $('q-msg').textContent = ''; $('q-msg').className = 'msg';
+      show('s-result');
+    }
+    $('btn-opinion').addEventListener('click', function () { $('quiz').hidden = false; this.hidden = true; $('quiz').scrollIntoView({ behavior: 'smooth' }); });
+    $('btn-replay').addEventListener('click', function () { partie = null; show('s-choose'); });
+
+    // ---------- Questionnaire ----------
+    function valeurs(name) { return Array.prototype.map.call(document.querySelectorAll('#quiz input[name="' + name + '"]:checked'), function (i) { return i.value; }); }
+    $('quiz').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var msg = $('q-msg');
+      if ($('q-hp').value) return;
+      var note = valeurs('note')[0];
+      if (!note) { msg.className = 'msg err'; msg.textContent = 'Merci de donner une note de 1 à 5 (question 1).'; return; }
+      var email = $('q-email').value.trim().toLowerCase(), consent = $('q-consent').checked;
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Cette adresse e-mail ne semble pas valide.'; return; }
+      if (email && !consent) { msg.className = 'msg err'; msg.textContent = 'Cochez la case pour qu’on puisse vous prévenir, ou laissez l’e-mail vide.'; return; }
+      if (!db) { msg.className = 'msg err'; msg.textContent = 'Envoi momentanément indisponible. Écrivez-nous à contact@blockandpay.fr.'; return; }
+      var btn = $('q-send'); btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi…';
+      var rep = {
+        note: Number(note), acheterait: valeurs('acheterait')[0] || '', gene: valeurs('gene'),
+        geneTexte: $('q-gene-txt').value.trim().slice(0, 500), categories: valeurs('cat'),
+        emailLaisse: !!(email && consent), partie: partie && partie.ref ? partie.ref.key : '',
+        gagnant: partie ? partie.gagnant : '', article: partie ? partie.a.id : '',
+        appareil: appareil, ts: TS(), test: !ENLIGNE
+      };
+      var jobs = [save(db.ref('jeu/reponses').push(), rep)];
+      // E-mail : mêmes champs que la liste d'attente de l'accueil et de /go
+      if (email && consent) jobs.push(save(db.ref('waitlist').push(), { email: email, role: 'acheteur', ts: TS(), consent: true }));
+      Promise.all(jobs).then(function () {
+        avisDonne = true; try { localStorage.setItem('bp_jeu_avis', '1'); if (email) localStorage.setItem('bp_waitlist', '1'); } catch (e) {}
+        $('quiz').hidden = true; $('quiz').reset(); btn.disabled = false;
+        $('after').hidden = false;
+        $('after-text').textContent = email ? 'C’est noté : vous serez prévenu de la première vraie vente.' : 'Il nous aide à préparer la première vraie vente.';
+        if (partie && partie.gagnant === 'joueur') $('share-block').hidden = false;
+        $('after').scrollIntoView({ behavior: 'smooth' });
+      }).catch(function () {
+        msg.className = 'msg err'; msg.textContent = 'Oups, l’envoi n’a pas fonctionné. Réessayez ou écrivez à contact@blockandpay.fr.';
+        btn.disabled = false;
+      });
+    });
+
+    // ---------- Partage ----------
+    $('btn-share').addEventListener('click', function () {
+      var texte = texteDePartage(), m = $('share-msg');
+      var note = function (moyen) { if (partie && partie.ref) save(partie.ref, { partage: moyen }, true).catch(function () {}); };
+      if (navigator.share) {
+        navigator.share({ text: texte }).then(function () { note('partage'); }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(texte).then(function () { m.textContent = 'Texte copié ! Collez-le où vous voulez.'; note('copie'); },
+          function () { m.textContent = 'Copiez le texte ci-dessus pour le partager.'; });
+      } else { m.textContent = 'Copiez le texte ci-dessus pour le partager.'; }
+    });
+
+    window.openDlg = function (id) { var d = $(id); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+  })();
+  </script>
+</body>
+</html>

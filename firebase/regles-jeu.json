@@ -1,0 +1,17 @@
+{
+  "jeu": {
+    ".read": false,
+    "parties": {
+      "$partie": {
+        ".write": "!data.exists() || !data.child('partage').exists()",
+        ".validate": "newData.hasChildren(['article', 'depart', 'mini', 'appareil'])"
+      }
+    },
+    "reponses": {
+      "$reponse": {
+        ".write": "!data.exists()",
+        ".validate": "newData.child('note').isNumber() && newData.child('note').val() >= 1 && newData.child('note').val() <= 5"
+      }
+    }
+  }
+}
