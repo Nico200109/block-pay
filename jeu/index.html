@@ -32,8 +32,8 @@
     .logo span { color: var(--sand); }
     .logo-mark { width: 22px; height: 22px; margin-right: 10px; }
     main { flex: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 14px 16px 24px; }
-    h1 { font-family: var(--font-h); font-style: italic; font-weight: 400; font-size: clamp(1.5rem, 6.4vw, 2.1rem);
-      line-height: 1.15; text-align: center; margin: 6px 0 12px; }
+    h1 { font-family: var(--font-h); font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 6vw, 2rem);
+      line-height: 1.15; text-align: center; margin: 4px 0 10px; }
     h1 em { color: var(--sand); font-style: italic; }
     h2 { font-family: var(--font-h); font-style: italic; font-weight: 400; font-size: 1.35rem; line-height: 1.2; }
     .tag { font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
@@ -44,45 +44,67 @@
     .preview { background: var(--sand); color: var(--dark); font-size: .78rem; font-weight: 600; text-align: center; padding: 6px 12px; }
 
     /* Écran 1 : choix */
-    .rules { list-style: none; margin: 14px 0 18px; font-size: .92rem; color: var(--muted-dark); }
-    .rules li { padding: 5px 0 5px 26px; position: relative; }
-    .rules li::before { content: attr(data-n); position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50%;
+    .rules { list-style: none; margin: 10px 0 14px; font-size: .88rem; color: var(--muted-dark); }
+    .rules li { padding: 3px 0 3px 26px; position: relative; }
+    .rules li::before { content: attr(data-n); position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%;
       background: var(--sand); color: var(--dark); font-size: .72rem; font-weight: 800; text-align: center; line-height: 18px; }
     .rules b { color: var(--cream); font-weight: 600; }
     .choose-title { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 10px; }
-    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .choice { background: var(--white); color: var(--dark); border: 0; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; }
-    .choice img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--beige); }
-    .choice .body { padding: 10px 10px 12px; display: flex; flex-direction: column; flex: 1; }
-    .choice .tag { color: var(--brown); font-size: .6rem; }
-    .choice .name { font-weight: 700; font-size: .9rem; line-height: 1.25; margin: 4px 0 6px; flex: 1; }
-    .choice .from { font-size: .78rem; color: var(--muted); }
-    .choice .from b { color: var(--dark); font-weight: 800; font-size: 1rem; }
-    .choice .cta { margin-top: 10px; background: var(--dark); color: var(--cream); font-weight: 700; font-size: .82rem; text-align: center; padding: 9px 6px; }
-    .choice:hover .cta, .choice:focus-visible .cta { background: var(--brown); }
-    .choice:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+    .pick { background: var(--white); color: var(--dark); }
+    .pick .theme { padding: 12px 14px 0; }
+    .pick label { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brown); margin-bottom: 6px; }
+    .pick select { width: 100%; padding: 12px 40px 12px 12px; font: inherit; font-weight: 600; font-size: 16px; color: var(--dark); background: var(--cream);
+      border: 1px solid var(--beige); border-radius: 0; appearance: none; -webkit-appearance: none; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231C1917' stroke-width='2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px; }
+    .pick select:focus { outline: 2px solid var(--brown); outline-offset: 1px; }
+    .pick .prev { display: flex; gap: 12px; align-items: center; padding: 10px 14px; }
+    .pick .prev img { width: 76px; height: 76px; object-fit: contain; background: #fff; flex: none; }
+    .pick .prev .tag { color: var(--muted); font-size: .6rem; }
+    .pick .prev .name { font-weight: 700; font-size: .95rem; line-height: 1.25; margin: 3px 0 5px; }
+    .pick .prev .from { font-size: .8rem; color: var(--muted); }
+    .pick .prev .from b { color: var(--dark); font-weight: 800; font-size: 1.05rem; }
+    .pick .go { display: block; width: 100%; border: 0; padding: 15px; background: var(--sand); color: var(--dark); font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+    @media (hover: hover) { .pick .go:hover { background: var(--cream); } }
 
     /* Écran 2 : partie */
     .card { background: var(--white); color: var(--dark); position: relative; }
-    .card .photo { width: 100%; height: min(34vh, 300px); object-fit: cover; display: block; background: var(--beige); }
-    .card .info { padding: 12px 14px 14px; }
+    .card .photo { width: 100%; height: min(34vh, 300px); object-fit: contain; display: block; background: #fff; }
+    .card .info { padding: 10px 14px 12px; }
     .card .meta { display: flex; justify-content: space-between; gap: 8px; color: var(--brown); }
     .card .meta .cat { color: var(--muted); }
-    .card .name { font-weight: 700; font-size: 1rem; line-height: 1.3; margin: 4px 0 8px; }
+    .card .name { font-weight: 700; font-size: .95rem; line-height: 1.25; margin: 3px 0 6px; }
+    /* Pendant la partie : la page fait exactement la hauteur de l'écran, sans défilement */
+    body.playing { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+    body.playing header { padding-top: 10px; }
+    body.playing footer { display: none; }
+    body.playing main { display: flex; flex-direction: column; min-height: 0; padding-top: 8px; padding-bottom: 12px; }
+    body.playing #s-play { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    body.playing .card { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+    body.playing .card .photo { flex: 0 1 auto; height: 320px; min-height: 60px; }
+    body.playing .card .info { flex: none; }
+    #s-play .notice { padding: 4px 10px; font-size: .74rem; margin-bottom: 8px; flex: none; }
+    #s-play .robot, #s-play .lock { flex: none; }
+    @media (max-height: 700px) {
+      body.playing .price { font-size: 2.1rem; }
+      body.playing .bar { margin: 8px 0 4px; }
+      #s-play .robot { margin-top: 8px; padding: 6px 10px; font-size: .78rem; }
+      #s-play .lock { margin-top: 8px; padding: 13px; }
+    }
     .price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .price { font-weight: 800; font-size: clamp(2.4rem, 12vw, 3.1rem); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .price { font-weight: 800; font-size: clamp(2.2rem, 10vw, 2.8rem); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
     .old { color: var(--muted); text-decoration: line-through; font-weight: 600; }
     .pct { color: var(--green); font-weight: 800; }
-    .bar { height: 8px; background: var(--beige); margin: 12px 0 6px; overflow: hidden; }
+    .bar { height: 8px; background: var(--beige); margin: 10px 0 5px; overflow: hidden; }
     .bar i { display: block; height: 100%; width: 100%; background: var(--brown); transform-origin: left; }
     .bar-legend { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); }
-    .robot { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 12px; border: 1px solid var(--line); font-size: .84rem; color: var(--muted-dark); }
+    .robot { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 7px 12px; border: 1px solid var(--line); font-size: .84rem; color: var(--muted-dark); }
     .robot .ico { font-size: 1.3rem; }
     .robot b { color: var(--cream); }
     .robot .badge { margin-left: auto; font-size: .6rem; font-weight: 700; letter-spacing: .14em; border: 1px solid var(--muted); color: var(--muted-dark); padding: 2px 6px; white-space: nowrap; }
-    button.lock { width: 100%; margin-top: 12px; padding: 17px; border: 0; background: var(--sand); color: var(--dark);
+    button.lock { width: 100%; margin-top: 10px; padding: 15px; border: 0; background: var(--sand); color: var(--dark);
       font: inherit; font-weight: 800; font-size: 1.12rem; cursor: pointer; letter-spacing: .01em; }
-    button.lock:hover { background: var(--cream); }
+    @media (hover: hover) { button.lock:hover { background: var(--cream); } }
     button.lock:disabled { opacity: .5; cursor: default; }
     .countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
       background: rgba(28,25,23,.86); color: var(--cream); text-align: center; }
@@ -164,19 +186,28 @@
     <!-- ========== ÉCRAN 1 : CHOIX DE L'ARTICLE ========== -->
     <section id="s-choose">
       <h1>Le prix baisse.<br><em>Vous décidez quand bloquer.</em></h1>
-      <p class="notice"><b>C'est un jeu : aucun achat réel, rien à payer.</b><br>Les articles sont des exemples.</p>
+      <p class="notice"><b>C'est un jeu : aucun achat réel.</b> Articles d'exemple.</p>
       <ol class="rules">
-        <li data-n="1">Choisissez un article. Son prix baisse <b>de 0,05 € toutes les 0,2 seconde</b>, comme sur le vrai site.</li>
-        <li data-n="2">Un <b>robot</b> 🤖 guette le même article. Il bloquera à un prix qu'il a choisi en secret.</li>
-        <li data-n="3">Bloquez <b>au prix qui vous convient</b>, avant lui. Attendre encore… ou bloquer maintenant ?</li>
+        <li data-n="1">Le prix baisse de <b>0,05 € toutes les 0,2 s</b>, comme sur le vrai site.</li>
+        <li data-n="2">Un <b>robot</b> 🤖 bloquera à un prix choisi en secret.</li>
+        <li data-n="3">Bloquez <b>au prix qui vous convient</b>, avant lui.</li>
       </ol>
-      <p class="choose-title">Choisissez votre article</p>
-      <div class="choices" id="choices"></div>
+      <div class="pick">
+        <div class="theme">
+          <label for="theme">Choisissez un thème</label>
+          <select id="theme"></select>
+        </div>
+        <div class="prev">
+          <img id="c-img" alt="">
+          <div><p class="tag">Article unique · exemple</p><p class="name" id="c-name"></p><p class="from">Départ <b id="c-dep"></b> · minimum <span id="c-min"></span></p></div>
+        </div>
+        <button type="button" class="go" id="btn-play">Lancer le jeu</button>
+      </div>
     </section>
 
     <!-- ========== ÉCRAN 2 : PARTIE ========== -->
     <section id="s-play" hidden>
-      <p class="notice" style="margin-bottom:12px"><b>Jeu</b> · aucun achat réel</p>
+      <p class="notice"><b>Jeu</b> · aucun achat réel</p>
       <div class="card">
         <img class="photo" id="p-img" alt="">
         <div class="info">
@@ -192,7 +223,7 @@
         </div>
         <div class="countdown" id="p-count"><span class="n" id="p-count-n">3</span><p>Le prix va baisser…</p></div>
       </div>
-      <div class="robot"><span class="ico" aria-hidden="true">🤖</span><span><b>Robot</b> en embuscade : il bloquera à son prix secret.</span><span class="badge">ROBOT · FICTIF</span></div>
+      <div class="robot"><span class="ico" aria-hidden="true">🤖</span><span><b>Robot</b> : il bloquera à son prix secret.</span><span class="badge">ROBOT · FICTIF</span></div>
       <button class="lock" id="p-lock" disabled>Bloquer ce prix</button>
     </section>
 
@@ -328,12 +359,16 @@
   <script>
   (function () {
     // ✏️ ARTICLES D'EXEMPLE : modifier ici (prix en euros, image dans /images).
-    // Au vrai rythme (0,25 €/s), 49 → 25 € dure 96 s au plus, 99 → 69 € dure 120 s au plus.
+    // Un article par thème du menu déroulant. Au vrai rythme (0,25 €/s), 30 € de baisse = 2 min au plus.
     var ARTICLES = [
-      { id: 'veste-jean', nom: "Veste en jean Levi's 501 · Années 90", cat: 'Vintage', img: '/images/veste-jean.webp',
+      { id: 'veste-jean', theme: 'Vintage', nom: "Veste en jean Levi's 501 · Années 90", cat: 'Vintage', img: '/images/veste-jean.webp',
         depart: 49, mini: 25, partage: 'une veste en jean' },
-      { id: 'nike-dunk', nom: 'Nike Dunk Low · Panda', cat: 'Sneakers', img: '/images/nike-dunk.jpg',
-        depart: 99, mini: 69, partage: 'une paire de Nike Dunk' }
+      { id: 'nike-dunk', theme: 'Sneakers', nom: 'Nike Dunk Low · Panda', cat: 'Sneakers', img: '/images/nike-dunk.jpg',
+        depart: 99, mini: 69, partage: 'une paire de Nike Dunk' },
+      { id: 'figurine-link', theme: 'Collection', nom: 'Figurine Link · Legend of Zelda', cat: 'Collection', img: '/images/figurine-link.jpg',
+        depart: 59, mini: 35, partage: 'une figurine Link' },
+      { id: 'bague', theme: 'Bijoux', nom: 'Bague chevalière · Argent massif', cat: 'Bijoux', img: '/images/bague.jpg',
+        depart: 45, mini: 22, partage: 'une bague en argent' }
     ];
     var PAS = 0.05, INTERVALLE = 200; // vrai rythme du site
     var SITE = 'blockandpay.fr/jeu';
@@ -374,22 +409,19 @@
     function $(id) { return document.getElementById(id); }
     function euros(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
     function eurosCourt(v) { return (Math.round(v * 100) % 100 === 0 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')) + ' €'; }
-    function show(id) { ['s-choose', 's-play', 's-result'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+    function show(id) { ['s-choose', 's-play', 's-result'].forEach(function (s) { $(s).hidden = s !== id; }); document.body.classList.toggle('playing', id === 's-play'); window.scrollTo(0, 0); }
     var avisDonne = false; try { avisDonne = localStorage.getItem('bp_jeu_avis') === '1'; } catch (e) {}
 
     // ---------- Écran 1 : cartes de choix ----------
-    var choices = $('choices');
-    ARTICLES.forEach(function (a) {
-      var b = document.createElement('button');
-      b.className = 'choice'; b.type = 'button';
-      b.innerHTML = '<img src="' + a.src + '" alt="">' +
-        '<span class="body"><span class="tag">' + a.cat + '</span><span class="name"></span>' +
-        '<span class="from">Départ <b>' + eurosCourt(a.depart) + '</b><br>Minimum ' + eurosCourt(a.mini) + '</span>' +
-        '<span class="cta">Jouer avec cet article</span></span>';
-      b.querySelector('.name').textContent = a.nom;
-      b.addEventListener('click', function () { start(a); });
-      choices.appendChild(b);
-    });
+    var sel = $('theme'), choisi = ARTICLES[0];
+    ARTICLES.forEach(function (a, i) { var o = document.createElement('option'); o.value = i; o.textContent = a.theme; sel.appendChild(o); });
+    function apercu() {
+      choisi = ARTICLES[+sel.value] || ARTICLES[0];
+      $('c-img').src = choisi.src; $('c-img').alt = choisi.nom; $('c-name').textContent = choisi.nom;
+      $('c-dep').textContent = eurosCourt(choisi.depart); $('c-min').textContent = eurosCourt(choisi.mini);
+    }
+    sel.addEventListener('change', apercu); apercu();
+    $('btn-play').addEventListener('click', function () { start(choisi); });
 
     // ---------- Écran 2 : partie ----------
     var partie = null, timer = null;
@@ -430,7 +462,7 @@
       var t = performance.now() - partie.t0;
       var p = prixA(t), a = partie.a;
       $('p-price').textContent = euros(p);
-      if (p < a.depart) {
+      if (Math.round((1 - p / a.depart) * 100) >= 1) {
         $('p-old').textContent = eurosCourt(a.depart);
         $('p-pct').textContent = '−' + Math.round((1 - p / a.depart) * 100) + ' %';
       }
