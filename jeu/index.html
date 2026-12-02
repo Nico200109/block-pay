@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block&amp;Pay – Le jeu : attendre ou bloquer ?</title>
+  <meta name="description" content="Le jeu Block&Pay : le prix d'un article baisse en direct, un robot guette. Attendre encore… ou bloquer maintenant ? C'est un jeu, aucun achat réel.">
+  <meta property="og:title" content="Le jeu Block&Pay : tu attends ou tu bloques ?">
+  <meta property="og:description" content="Le prix baisse en direct, un robot guette. Bloque au prix qui te convient. C'est un jeu, aucun achat réel.">
+  <meta property="og:url" content="https://blockandpay.fr/jeu/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://blockandpay.fr/images/partage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1C1917">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --dark: #1C1917; --cream: #F5F2ED; --white: #FBFAF7; --sand: #D9B48F; --brown: #6B4226;
+      --muted: #8A7F72; --muted-dark: #CFC6BA; --beige: #E4DCD0; --green: #1E8449;
+      --line: #3a342e; --card: #26221F;
+      --font-h: 'Lora', Georgia, serif; --font-b: 'Inter', Arial, sans-serif; }
+    html, body { background: var(--dark); }
+    body { font-family: var(--font-b); color: var(--cream); line-height: 1.55; font-size: 16px;
+      min-height: 100vh; display: flex; flex-direction: column; }
+    [hidden] { display: none !important; }
+    header { padding: 16px 16px 0; text-align: center; }
+    .logo { display: inline-flex; align-items: center; font-weight: 800; font-size: .95rem; letter-spacing: .28em;
+      color: var(--cream); text-decoration: none; }
+    .logo span { color: var(--sand); }
+    .logo-mark { width: 22px; height: 22px; margin-right: 10px; }
+    main { flex: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 14px 16px 24px; }
+    h1 { font-family: var(--font-h); font-style: italic; font-weight: 400; font-size: clamp(1.5rem, 6.4vw, 2.1rem);
+      line-height: 1.15; text-align: center; margin: 6px 0 12px; }
+    h1 em { color: var(--sand); font-style: italic; }
+    h2 { font-family: var(--font-h); font-style: italic; font-weight: 400; font-size: 1.35rem; line-height: 1.2; }
+    .tag { font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+
+    /* Mention « jeu » toujours visible */
+    .notice { border: 1px solid var(--line); padding: 9px 12px; font-size: .82rem; color: var(--muted-dark); text-align: center; }
+    .notice b { color: var(--cream); }
+    .preview { background: var(--sand); color: var(--dark); font-size: .78rem; font-weight: 600; text-align: center; padding: 6px 12px; }
+
+    /* Écran 1 : choix */
+    .rules { list-style: none; margin: 14px 0 18px; font-size: .92rem; color: var(--muted-dark); }
+    .rules li { padding: 5px 0 5px 26px; position: relative; }
+    .rules li::before { content: attr(data-n); position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--sand); color: var(--dark); font-size: .72rem; font-weight: 800; text-align: center; line-height: 18px; }
+    .rules b { color: var(--cream); font-weight: 600; }
+    .choose-title { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 10px; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .choice { background: var(--white); color: var(--dark); border: 0; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; }
+    .choice img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--beige); }
+    .choice .body { padding: 10px 10px 12px; display: flex; flex-direction: column; flex: 1; }
+    .choice .tag { color: var(--brown); font-size: .6rem; }
+    .choice .name { font-weight: 700; font-size: .9rem; line-height: 1.25; margin: 4px 0 6px; flex: 1; }
+    .choice .from { font-size: .78rem; color: var(--muted); }
+    .choice .from b { color: var(--dark); font-weight: 800; font-size: 1rem; }
+    .choice .cta { margin-top: 10px; background: var(--dark); color: var(--cream); font-weight: 700; font-size: .82rem; text-align: center; padding: 9px 6px; }
+    .choice:hover .cta, .choice:focus-visible .cta { background: var(--brown); }
+    .choice:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+
+    /* Écran 2 : partie */
+    .card { background: var(--white); color: var(--dark); position: relative; }
+    .card .photo { width: 100%; height: min(34vh, 300px); object-fit: cover; display: block; background: var(--beige); }
+    .card .info { padding: 12px 14px 14px; }
+    .card .meta { display: flex; justify-content: space-between; gap: 8px; color: var(--brown); }
+    .card .meta .cat { color: var(--muted); }
+    .card .name { font-weight: 700; font-size: 1rem; line-height: 1.3; margin: 4px 0 8px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .price { font-weight: 800; font-size: clamp(2.4rem, 12vw, 3.1rem); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .old { color: var(--muted); text-decoration: line-through; font-weight: 600; }
+    .pct { color: var(--green); font-weight: 800; }
+    .bar { height: 8px; background: var(--beige); margin: 12px 0 6px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 100%; background: var(--brown); transform-origin: left; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); }
+    .robot { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 12px; border: 1px solid var(--line); font-size: .84rem; color: var(--muted-dark); }
+    .robot .ico { font-size: 1.3rem; }
+    .robot b { color: var(--cream); }
+    .robot .badge { margin-left: auto; font-size: .6rem; font-weight: 700; letter-spacing: .14em; border: 1px solid var(--muted); color: var(--muted-dark); padding: 2px 6px; white-space: nowrap; }
+    button.lock { width: 100%; margin-top: 12px; padding: 17px; border: 0; background: var(--sand); color: var(--dark);
+      font: inherit; font-weight: 800; font-size: 1.12rem; cursor: pointer; letter-spacing: .01em; }
+    button.lock:hover { background: var(--cream); }
+    button.lock:disabled { opacity: .5; cursor: default; }
+    .countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      background: rgba(28,25,23,.86); color: var(--cream); text-align: center; }
+    .countdown .n { font-weight: 800; font-size: 5rem; line-height: 1; color: var(--sand); }
+    .countdown p { font-family: var(--font-h); font-style: italic; font-size: 1.1rem; margin-top: 8px; }
+
+    /* Écran 3 : résultat */
+    .result { text-align: center; padding: 8px 0 4px; }
+    .result .big { font-family: var(--font-h); font-style: italic; font-size: clamp(1.8rem, 8vw, 2.3rem); line-height: 1.1; }
+    .result.win .big { color: var(--cream); }
+    .result .won-price { display: inline-block; margin: 12px 0 4px; background: var(--green); color: var(--white); font-weight: 800; font-size: 1.6rem; padding: 6px 16px; letter-spacing: -.02em; }
+    .result .sub { color: var(--muted-dark); font-size: .92rem; margin-top: 6px; }
+    .result .thumb { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); padding: 10px; margin: 14px 0 0; }
+    .result .thumb img { width: 56px; height: 56px; object-fit: cover; flex: none; }
+    .result .thumb .t { font-size: .86rem; font-weight: 600; }
+    .result .thumb .s { font-size: .78rem; color: var(--muted-dark); }
+
+    .btn { display: block; width: 100%; padding: 14px; border: 0; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: center; text-decoration: none; }
+    .btn-sand { background: var(--sand); color: var(--dark); }
+    .btn-sand:hover { background: var(--cream); }
+    .btn-line { background: transparent; color: var(--cream); border: 1px solid var(--line); }
+    .btn-line:hover { border-color: var(--muted-dark); }
+    .btns { display: grid; gap: 10px; margin-top: 16px; }
+
+    /* Questionnaire */
+    form.quiz { background: var(--white); color: var(--dark); padding: 16px 14px 18px; margin-top: 18px; text-align: left; }
+    .quiz h2 { margin-bottom: 2px; }
+    .quiz .intro { font-size: .84rem; color: var(--muted); margin-bottom: 6px; }
+    .q { border: 0; margin-top: 16px; }
+    .q legend, .q > label.lab { font-weight: 700; font-size: .92rem; margin-bottom: 8px; display: block; }
+    .q legend small, .q label.lab small { font-weight: 400; color: var(--muted); }
+    .stars { display: flex; gap: 6px; }
+    .stars label { flex: 1; }
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt span { display: block; border: 1px solid var(--beige); background: var(--cream); padding: 9px 8px; text-align: center; font-size: .86rem; font-weight: 600; cursor: pointer; user-select: none; }
+    .stars .opt span { font-size: 1.05rem; font-weight: 800; padding: 10px 0; }
+    .opt input:checked + span { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+    .opt input:focus-visible + span { outline: 2px solid var(--brown); outline-offset: 1px; }
+    .scale-legend { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); margin-top: 4px; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row .opt { flex: 1 1 auto; }
+    .quiz textarea, .quiz input[type=email] { width: 100%; padding: 11px 12px; font: inherit; font-size: 16px; border: 1px solid var(--beige); background: var(--cream); color: var(--dark); }
+    .quiz textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
+    .quiz textarea:focus, .quiz input[type=email]:focus { outline: 2px solid var(--brown); outline-offset: 1px; }
+    .consent-box { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: .8rem; color: var(--dark); }
+    .consent-box input { margin-top: 3px; width: 17px; height: 17px; flex: none; accent-color: var(--dark); }
+    .quiz .msg { margin-top: 10px; font-size: .88rem; font-weight: 600; min-height: 1.2em; }
+    .quiz .msg.err { color: #A33A2A; }
+    .quiz .send { margin-top: 14px; background: var(--dark); color: var(--cream); }
+    .quiz .send:hover { background: var(--brown); }
+    .quiz .send:disabled { opacity: .6; cursor: default; }
+    .hp { position: absolute; left: -9999px; }
+    .thanks { margin-top: 18px; text-align: center; }
+    .thanks h2 { color: var(--cream); }
+    .thanks p { color: var(--muted-dark); font-size: .9rem; margin-top: 6px; }
+    .share-preview { margin-top: 14px; background: var(--card); padding: 12px; font-size: .88rem; text-align: left; color: var(--cream); border-left: 3px solid var(--sand); }
+    .copied { font-size: .82rem; color: #7FD3A0; min-height: 1.2em; margin-top: 6px; text-align: center; }
+
+    .linklike { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+    .more { margin-top: 18px; font-size: .88rem; text-align: center; }
+    .more a { color: var(--sand); }
+    footer { text-align: center; padding: 18px 16px 26px; font-size: .75rem; color: var(--muted); }
+    footer a, footer button { color: inherit; }
+    dialog { max-width: 520px; width: calc(100% - 32px); border: 0; padding: 24px; margin: auto; background: var(--white); color: var(--dark); text-align: left; }
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+    dialog h3 { font-family: var(--font-h); font-weight: 400; font-size: 1.3rem; margin-bottom: 10px; }
+    dialog p { font-size: .88rem; margin-bottom: 8px; }
+    dialog .close { margin-top: 6px; background: var(--dark); color: var(--white); border: 0; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+    @media (min-width: 900px) { main { padding-top: 24px; } }
+  </style>
+</head>
+<body>
+  <div class="preview" id="preview-banner" hidden>Aperçu de test : les données de cette page sont marquées « test » dans Firebase.</div>
+  <header>
+    <a class="logo" href="/" aria-label="Block&amp;Pay"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 H18 V22 H28 V34 H35" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><circle cx="40" cy="34" r="5" fill="#D9B48F"/></svg>BLOCK<span>&amp;</span>PAY</a>
+  </header>
+
+  <main>
+    <!-- ========== ÉCRAN 1 : CHOIX DE L'ARTICLE ========== -->
+    <section id="s-choose">
+      <h1>Le prix baisse.<br><em>Vous décidez quand bloquer.</em></h1>
+      <p class="notice"><b>C'est un jeu : aucun achat réel, rien à payer.</b><br>Les articles sont des exemples.</p>
+      <ol class="rules">
+        <li data-n="1">Choisissez un article. Son prix baisse <b>de 0,05 € toutes les 0,2 seconde</b>, comme sur le vrai site.</li>
+        <li data-n="2">Un <b>robot</b> 🤖 guette le même article. Il bloquera à un prix qu'il a choisi en secret.</li>
+        <li data-n="3">Bloquez <b>au prix qui vous convient</b>, avant lui. Attendre encore… ou bloquer maintenant ?</li>
+      </ol>
+      <p class="choose-title">Choisissez votre article</p>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <!-- ========== ÉCRAN 2 : PARTIE ========== -->
+    <section id="s-play" hidden>
+      <p class="notice" style="margin-bottom:12px"><b>Jeu</b> · aucun achat réel</p>
+      <div class="card">
+        <img class="photo" id="p-img" alt="">
+        <div class="info">
+          <div class="meta"><span class="tag">Article unique · exemple</span><span class="tag cat" id="p-cat"></span></div>
+          <p class="name" id="p-name"></p>
+          <div class="price-row">
+            <span class="price" id="p-price" aria-live="off"></span>
+            <span class="old" id="p-old"></span>
+            <span class="pct" id="p-pct"></span>
+          </div>
+          <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
+          <div class="bar-legend"><span id="p-elapsed">0 s</span><span id="p-min"></span></div>
+        </div>
+        <div class="countdown" id="p-count"><span class="n" id="p-count-n">3</span><p>Le prix va baisser…</p></div>
+      </div>
+      <div class="robot"><span class="ico" aria-hidden="true">🤖</span><span><b>Robot</b> en embuscade : il bloquera à son prix secret.</span><span class="badge">ROBOT · FICTIF</span></div>
+      <button class="lock" id="p-lock" disabled>Bloquer ce prix</button>
+    </section>
+
+    <!-- ========== ÉCRAN 3 : RÉSULTAT ========== -->
+    <section id="s-result" hidden>
+      <!-- Gagné -->
+      <div class="result win" id="r-win" hidden>
+        <p class="tag" style="color:var(--sand)">Bravo</p>
+        <p class="big">Article remporté !</p>
+        <span class="won-price" id="r-price"></span>
+        <p class="sub" id="r-sub"></p>
+        <div class="thumb"><img id="r-img" alt=""><div><p class="t" id="r-name"></p><p class="s">C'est un jeu : rien à payer, aucun article envoyé.</p></div></div>
+      </div>
+      <!-- Perdu -->
+      <div class="result lose" id="r-lose" hidden>
+        <p class="tag" style="color:var(--muted-dark)">Trop tard</p>
+        <p class="big">Le robot 🤖 a bloqué avant vous</p>
+        <p class="sub" id="r-lose-sub"></p>
+        <p class="sub">Sur Block&amp;Pay, c'est pareil : le premier qui clique l'emporte.</p>
+      </div>
+
+      <!-- Questionnaire -->
+      <form class="quiz" id="quiz" novalidate hidden>
+        <h2>Votre avis compte</h2>
+        <p class="intro">5 questions, 1 minute. Elles nous aident à préparer le vrai site.</p>
+
+        <fieldset class="q">
+          <legend>1. Comment avez-vous trouvé le jeu ?</legend>
+          <div class="stars" role="radiogroup">
+            <label class="opt"><input type="radio" name="note" value="1"><span>1</span></label>
+            <label class="opt"><input type="radio" name="note" value="2"><span>2</span></label>
+            <label class="opt"><input type="radio" name="note" value="3"><span>3</span></label>
+            <label class="opt"><input type="radio" name="note" value="4"><span>4</span></label>
+            <label class="opt"><input type="radio" name="note" value="5"><span>5</span></label>
+          </div>
+          <div class="scale-legend"><span>Pas du tout</span><span>J'ai adoré</span></div>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend>2. Achèteriez-vous pour de vrai sur Block&amp;Pay ?</legend>
+          <div class="row">
+            <label class="opt"><input type="radio" name="acheterait" value="oui"><span>Oui</span></label>
+            <label class="opt"><input type="radio" name="acheterait" value="peut-etre"><span>Peut-être</span></label>
+            <label class="opt"><input type="radio" name="acheterait" value="non"><span>Non</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend>3. Qu'est-ce qui vous a gêné ? <small>(plusieurs choix possibles)</small></legend>
+          <div class="row">
+            <label class="opt"><input type="checkbox" name="gene" value="trop-lent"><span>Ça baisse trop lentement</span></label>
+            <label class="opt"><input type="checkbox" name="gene" value="trop-rapide"><span>Ça baisse trop vite</span></label>
+            <label class="opt"><input type="checkbox" name="gene" value="robot"><span>Le robot</span></label>
+            <label class="opt"><input type="checkbox" name="gene" value="pas-clair"><span>Pas clair</span></label>
+            <label class="opt"><input type="checkbox" name="gene" value="rien"><span>Rien</span></label>
+          </div>
+          <textarea id="q-gene-txt" maxlength="500" placeholder="Autre chose ? (facultatif)"></textarea>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend>4. Quels articles aimeriez-vous trouver ? <small>(plusieurs choix possibles)</small></legend>
+          <div class="row">
+            <label class="opt"><input type="checkbox" name="cat" value="vintage"><span>Vintage</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="sneakers"><span>Sneakers</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="collectors"><span>Collectors</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="bijoux"><span>Bijoux</span></label>
+            <label class="opt"><input type="checkbox" name="cat" value="autre"><span>Autre</span></label>
+          </div>
+        </fieldset>
+
+        <div class="q">
+          <label class="lab" for="q-email">5. Être prévenu de la première vraie vente ? <small>(facultatif)</small></label>
+          <input type="email" id="q-email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" maxlength="200">
+          <label class="consent-box"><input type="checkbox" id="q-consent"><span>J'accepte que Block&amp;Pay utilise mon e-mail uniquement pour me prévenir de ses ventes. Désinscription sur simple demande. <button type="button" class="linklike" onclick="openDlg('dlg-privacy')">En savoir plus</button></span></label>
+        </div>
+        <input type="text" class="hp" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p class="msg" id="q-msg" role="status"></p>
+        <button type="submit" class="btn send" id="q-send">Envoyer mon avis</button>
+      </form>
+
+      <!-- Après le questionnaire (ou s'il a déjà été rempli) -->
+      <div class="thanks" id="after" hidden>
+        <h2 id="after-title">Merci pour votre avis !</h2>
+        <p id="after-text">Il nous aide à préparer la première vraie vente.</p>
+      </div>
+
+      <div id="share-block" hidden>
+        <div class="share-preview" id="share-text"></div>
+        <div class="btns" style="margin-top:10px">
+          <button class="btn btn-sand" id="btn-share">Partager mon résultat</button>
+        </div>
+        <p class="copied" id="share-msg" role="status"></p>
+      </div>
+
+      <div class="btns">
+        <button class="btn btn-line" id="btn-opinion" hidden>Donner mon avis</button>
+        <button class="btn btn-line" id="btn-replay">Rejouer</button>
+      </div>
+      <p class="more"><a href="/go/">Être prévenu de la première vraie vente →</a></p>
+    </section>
+  </main>
+
+  <footer>
+    Jeu Block&amp;Pay · aucun achat réel · © 2026 Block&amp;Pay<br>
+    <button type="button" class="linklike" onclick="openDlg('dlg-legal')">Mentions légales</button> ·
+    <button type="button" class="linklike" onclick="openDlg('dlg-privacy')">Confidentialité</button> ·
+    <a href="mailto:contact@blockandpay.fr">contact@blockandpay.fr</a>
+  </footer>
+
+  <dialog id="dlg-legal">
+    <h3>Mentions légales</h3>
+    <p><strong>Éditeur du site :</strong> Nicolas Butez — Block&amp;Pay<br>Contact : contact@blockandpay.fr</p>
+    <p><strong>Directeur de la publication :</strong> Nicolas Butez</p>
+    <p><strong>Hébergement :</strong> GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>
+      Données : Google Firebase (Google Ireland Ltd., Dublin, Irlande), serveurs en Europe.</p>
+    <p><strong>Le jeu :</strong> c'est une simulation gratuite. Aucun achat, aucun paiement, aucun article envoyé. Les articles et leurs prix sont des exemples. Le robot est un programme : ce n'est pas un vrai acheteur. Le prix baisse à la vitesse réelle du site (−0,05 € toutes les 200 ms).</p>
+    <button class="close" onclick="this.closest('dialog').close()">Fermer</button>
+  </dialog>
+
+  <dialog id="dlg-privacy">
+    <h3>Confidentialité</h3>
+    <p><strong>Pendant le jeu :</strong> nous enregistrons de façon anonyme le déroulement de chaque partie (article choisi, prix bloqué, gagnant joueur ou robot, type d'appareil) et vos réponses au questionnaire, pour améliorer Block&amp;Pay. Aucun nom, aucun cookie publicitaire, aucun outil de suivi externe.</p>
+    <p><strong>Votre e-mail :</strong> seulement si vous le laissez et cochez la case. Il sert uniquement à vous prévenir des ventes Block&amp;Pay. Base légale : votre consentement.</p>
+    <p><strong>Conservation :</strong> au plus 12 mois, puis suppression, sauf si vous créez un compte.</p>
+    <p><strong>Destinataires :</strong> uniquement Block&amp;Pay. Stockage chez Google Firebase (serveurs en Europe). Aucune revente.</p>
+    <p><strong>Vos droits :</strong> accès, rectification, suppression, retrait du consentement, sur simple e-mail à contact@blockandpay.fr. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    <button class="close" onclick="this.closest('dialog').close()">Fermer</button>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script>
+  (function () {
+    // ✏️ ARTICLES D'EXEMPLE : modifier ici (prix en euros, image dans /images).
+    // Au vrai rythme (0,25 €/s), 49 → 25 € dure 96 s au plus, 99 → 69 € dure 120 s au plus.
+    var ARTICLES = [
+      { id: 'veste-jean', nom: "Veste en jean Levi's 501 · Années 90", cat: 'Vintage', img: '/images/veste-jean.webp',
+        depart: 49, mini: 25, partage: 'une veste en jean' },
+      { id: 'nike-dunk', nom: 'Nike Dunk Low · Panda', cat: 'Sneakers', img: '/images/nike-dunk.jpg',
+        depart: 99, mini: 69, partage: 'une paire de Nike Dunk' }
+    ];
+    var PAS = 0.05, INTERVALLE = 200; // vrai rythme du site
+    var SITE = 'blockandpay.fr/jeu';
+
+    // Aperçu (hors blockandpay.fr) : les données sont marquées test:true
+    var host = location.hostname;
+    var ENLIGNE = host === 'blockandpay.fr' || host === 'www.blockandpay.fr';
+    var BASE = ENLIGNE ? '/' : (location.pathname.replace(/jeu\/(index\.html)?$/, '') || '/');
+    if (!ENLIGNE) document.getElementById('preview-banner').hidden = false;
+    // En aperçu, les chemins d'images sont relatifs au dossier du site
+    ARTICLES.forEach(function (a) { a.src = ENLIGNE ? a.img : BASE + a.img.replace(/^\//, ''); });
+    document.querySelectorAll('a[href="/"], a[href="/go/"]').forEach(function (a) { if (!ENLIGNE) a.href = BASE + a.getAttribute('href').replace(/^\//, ''); });
+
+    // ---------- Firebase (même projet que le reste du site) ----------
+    var db = null;
+    try {
+      firebase.initializeApp({
+        apiKey: "AIzaSyApJMMo39Hq3TsnS1_hbeX4Y9ZW03kHI2k",
+        authDomain: "clicwin-856cb.firebaseapp.com",
+        databaseURL: "https://clicwin-856cb-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "clicwin-856cb",
+        storageBucket: "clicwin-856cb.firebasestorage.app",
+        messagingSenderId: "572637939152",
+        appId: "1:572637939152:web:0d2ca138d70c6ce0f725d5"
+      });
+      db = firebase.database();
+    } catch (e) { db = null; }
+    function TS() { return firebase.database.ServerValue.TIMESTAMP; }
+    function log(what, p) { if (!ENLIGNE && window.console) console.info('[jeu]', what, p || ''); return p; }
+    function save(ref, data, update) {
+      if (!db) return Promise.reject(new Error('firebase indisponible'));
+      var r = update ? ref.update(data) : ref.set(data);
+      return r.then(function () { log('enregistré', ref.toString()); }, function (e) { log('REFUSÉ', ref.toString() + ' → ' + e.message); throw e; });
+    }
+    var appareil = (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 'mobile' : 'ordi';
+
+    // ---------- Utilitaires ----------
+    function $(id) { return document.getElementById(id); }
+    function euros(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
+    function eurosCourt(v) { return (Math.round(v * 100) % 100 === 0 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')) + ' €'; }
+    function show(id) { ['s-choose', 's-play', 's-result'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+    var avisDonne = false; try { avisDonne = localStorage.getItem('bp_jeu_avis') === '1'; } catch (e) {}
+
+    // ---------- Écran 1 : cartes de choix ----------
+    var choices = $('choices');
+    ARTICLES.forEach(function (a) {
+      var b = document.createElement('button');
+      b.className = 'choice'; b.type = 'button';
+      b.innerHTML = '<img src="' + a.src + '" alt="">' +
+        '<span class="body"><span class="tag">' + a.cat + '</span><span class="name"></span>' +
+        '<span class="from">Départ <b>' + eurosCourt(a.depart) + '</b><br>Minimum ' + eurosCourt(a.mini) + '</span>' +
+        '<span class="cta">Jouer avec cet article</span></span>';
+      b.querySelector('.name').textContent = a.nom;
+      b.addEventListener('click', function () { start(a); });
+      choices.appendChild(b);
+    });
+
+    // ---------- Écran 2 : partie ----------
+    var partie = null, timer = null;
+    function prixA(t) { // prix après t ms
+      var pas = Math.floor(t / INTERVALLE);
+      return Math.max(partie.a.mini, Math.round((partie.a.depart - pas * PAS) * 100) / 100);
+    }
+    function start(a) {
+      // Prix secret du robot : entre 15 % et 85 % de la baisse totale, arrondi aux 0,05 €
+      var range = a.depart - a.mini;
+      var r = a.depart - range * (0.15 + Math.random() * 0.70);
+      r = Math.round(r * 20) / 20;
+      partie = { a: a, robot: r, t0: 0, fini: false, ref: db ? db.ref('jeu/parties').push() : null };
+      $('p-img').src = a.src; $('p-img').alt = a.nom;
+      $('p-name').textContent = a.nom; $('p-cat').textContent = a.cat;
+      $('p-old').textContent = ''; $('p-pct').textContent = '';
+      $('p-price').textContent = euros(a.depart);
+      $('p-min').textContent = 'Minimum ' + eurosCourt(a.mini);
+      $('p-elapsed').textContent = '0 s';
+      $('p-bar').style.transform = 'scaleX(1)';
+      $('p-lock').disabled = true;
+      $('p-count').hidden = false;
+      show('s-play');
+      if (partie.ref) save(partie.ref, { article: a.id, depart: a.depart, mini: a.mini, prixRobot: r, appareil: appareil, debut: TS(), test: !ENLIGNE }).catch(function () {});
+      var n = 3; $('p-count-n').textContent = n;
+      var cd = setInterval(function () {
+        n--;
+        if (n > 0) { $('p-count-n').textContent = n; return; }
+        clearInterval(cd);
+        $('p-count').hidden = true;
+        $('p-lock').disabled = false;
+        partie.t0 = performance.now();
+        tick(); timer = setInterval(tick, 50);
+      }, 800);
+    }
+    function tick() {
+      if (!partie || partie.fini) return;
+      var t = performance.now() - partie.t0;
+      var p = prixA(t), a = partie.a;
+      $('p-price').textContent = euros(p);
+      if (p < a.depart) {
+        $('p-old').textContent = eurosCourt(a.depart);
+        $('p-pct').textContent = '−' + Math.round((1 - p / a.depart) * 100) + ' %';
+      }
+      $('p-bar').style.transform = 'scaleX(' + Math.max(0, (p - a.mini) / (a.depart - a.mini)) + ')';
+      $('p-elapsed').textContent = Math.floor(t / 1000) + ' s';
+      if (p <= partie.robot + 1e-9) finish('robot', partie.robot, t);
+    }
+    $('p-lock').addEventListener('click', function () {
+      if (!partie || partie.fini || !partie.t0) return;
+      var t = performance.now() - partie.t0;
+      finish('joueur', prixA(t), t);
+    });
+    function finish(gagnant, prix, t) {
+      partie.fini = true; clearInterval(timer);
+      partie.gagnant = gagnant; partie.prix = prix;
+      var a = partie.a;
+      var baisse = Math.round((a.depart - prix) / (a.depart - a.mini) * 100); // % de la baisse parcourue
+      if (partie.ref) save(partie.ref, { fin: TS(), gagnant: gagnant, prixBloque: prix, secondes: Math.round(t / 100) / 10, baisseParcourue: baisse }, true).catch(function () {});
+      showResult();
+    }
+
+    // ---------- Écran 3 : résultat ----------
+    function texteDePartage() {
+      return "J'ai remporté " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + ", au prix qui me convenait 😎 Et toi, tu attends ou tu bloques ? " + SITE;
+    }
+    function showResult() {
+      var a = partie.a, win = partie.gagnant === 'joueur';
+      $('r-win').hidden = !win; $('r-lose').hidden = win;
+      if (win) {
+        $('r-price').textContent = euros(partie.prix);
+        $('r-sub').textContent = 'Au prix qui vous convenait. Départ ' + eurosCourt(a.depart) + ', le robot attendait encore.';
+        $('r-img').src = a.src; $('r-name').textContent = a.nom;
+        $('share-text').textContent = texteDePartage();
+      } else {
+        $('r-lose-sub').textContent = 'Il a bloqué cet article à ' + euros(partie.prix) + '.';
+      }
+      $('share-msg').textContent = '';
+      $('quiz').hidden = !(win && !avisDonne);
+      $('btn-opinion').hidden = win || avisDonne;
+      $('after').hidden = true;
+      $('share-block').hidden = !(win && avisDonne);
+      $('btn-replay').textContent = win ? 'Rejouer' : 'Retenter ma chance';
+      $('q-msg').textContent = ''; $('q-msg').className = 'msg';
+      show('s-result');
+    }
+    $('btn-opinion').addEventListener('click', function () { $('quiz').hidden = false; this.hidden = true; $('quiz').scrollIntoView({ behavior: 'smooth' }); });
+    $('btn-replay').addEventListener('click', function () { partie = null; show('s-choose'); });
+
+    // ---------- Questionnaire ----------
+    function valeurs(name) { return Array.prototype.map.call(document.querySelectorAll('#quiz input[name="' + name + '"]:checked'), function (i) { return i.value; }); }
+    $('quiz').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var msg = $('q-msg');
+      if ($('q-hp').value) return;
+      var note = valeurs('note')[0];
+      if (!note) { msg.className = 'msg err'; msg.textContent = 'Merci de donner une note de 1 à 5 (question 1).'; return; }
+      var email = $('q-email').value.trim().toLowerCase(), consent = $('q-consent').checked;
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Cette adresse e-mail ne semble pas valide.'; return; }
+      if (email && !consent) { msg.className = 'msg err'; msg.textContent = 'Cochez la case pour qu’on puisse vous prévenir, ou laissez l’e-mail vide.'; return; }
+      if (!db) { msg.className = 'msg err'; msg.textContent = 'Envoi momentanément indisponible. Écrivez-nous à contact@blockandpay.fr.'; return; }
+      var btn = $('q-send'); btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi…';
+      var rep = {
+        note: Number(note), acheterait: valeurs('acheterait')[0] || '', gene: valeurs('gene'),
+        geneTexte: $('q-gene-txt').value.trim().slice(0, 500), categories: valeurs('cat'),
+        emailLaisse: !!(email && consent), partie: partie && partie.ref ? partie.ref.key : '',
+        gagnant: partie ? partie.gagnant : '', article: partie ? partie.a.id : '',
+        appareil: appareil, ts: TS(), test: !ENLIGNE
+      };
+      var jobs = [save(db.ref('jeu/reponses').push(), rep)];
+      // E-mail : mêmes champs que la liste d'attente de l'accueil et de /go
+      if (email && consent) jobs.push(save(db.ref('waitlist').push(), { email: email, role: 'acheteur', ts: TS(), consent: true }));
+      Promise.all(jobs).then(function () {
+        avisDonne = true; try { localStorage.setItem('bp_jeu_avis', '1'); if (email) localStorage.setItem('bp_waitlist', '1'); } catch (e) {}
+        $('quiz').hidden = true; $('quiz').reset(); btn.disabled = false;
+        $('after').hidden = false;
+        $('after-text').textContent = email ? 'C’est noté : vous serez prévenu de la première vraie vente.' : 'Il nous aide à préparer la première vraie vente.';
+        if (partie && partie.gagnant === 'joueur') $('share-block').hidden = false;
+        $('after').scrollIntoView({ behavior: 'smooth' });
+      }).catch(function () {
+        msg.className = 'msg err'; msg.textContent = 'Oups, l’envoi n’a pas fonctionné. Réessayez ou écrivez à contact@blockandpay.fr.';
+        btn.disabled = false;
+      });
+    });
+
+    // ---------- Partage ----------
+    $('btn-share').addEventListener('click', function () {
+      var texte = texteDePartage(), m = $('share-msg');
+      var note = function (moyen) { if (partie && partie.ref) save(partie.ref, { partage: moyen }, true).catch(function () {}); };
+      if (navigator.share) {
+        navigator.share({ text: texte }).then(function () { note('partage'); }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(texte).then(function () { m.textContent = 'Texte copié ! Collez-le où vous voulez.'; note('copie'); },
+          function () { m.textContent = 'Copiez le texte ci-dessus pour le partager.'; });
+      } else { m.textContent = 'Copiez le texte ci-dessus pour le partager.'; }
+    });
+
+    window.openDlg = function (id) { var d = $(id); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+  })();
+  </script>
+</body>
+</html>
