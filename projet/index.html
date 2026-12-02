@@ -9,11 +9,11 @@
   <meta property="og:title" content="Block&Pay – Le projet">
   <meta property="og:description" content="Le site de vente français où le prix de chaque article baisse en direct. Vidéo, chiffres et démo.">
   <meta property="og:image" content="https://blockandpay.fr/projet/poster.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --bg:#F5F2ED; --paper:#FBFAF7; --ink:#1C1917; --soft:#4A433C; --muted:#8A7F72; --accent:#6B4226; --sand:#D9B48F; --line:#E4DCD0;
-      --h:'Playfair Display', Georgia, serif; --b:'Inter', Arial, sans-serif; --p:'Bebas Neue', Arial, sans-serif; }
+    :root { --bg:#F6F0E4; --paper:#FFFDF8; --ink:#141414; --soft:#4A433C; --muted:#8A7F72; --accent:#C8202A; --sand:#C8202A; --line:#E6DCCB;
+      --h:'Archivo Black', 'Arial Black', sans-serif; --b:'Inter', Arial, sans-serif; --p:'Archivo Black', 'Arial Black', sans-serif; }
     html { scroll-behavior: smooth; }
     body { font-family: var(--b); background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 17px; }
     a { color: var(--accent); }
@@ -77,11 +77,17 @@
       th, td { padding: 10px 8px; font-size: .88rem; }
     }
     @media (max-width: 420px) { .g4 { grid-template-columns: 1fr; } .wrap { padding: 0 16px; } }
+  
+    /* Style étiquette (02/12/2026) */
+    * { font-synthesis: none; }
+    .logo, .header-logo, .footer-logo { font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: uppercase; display: inline-flex; align-items: center; }
+    .logo .logo-mark, .header-logo .logo-mark, .footer-logo .logo-mark, .logo svg { width: 34px !important; height: 26px !important; margin-right: 10px; flex: none; }
+    .logo { font-size: 1.15rem !important; }
   </style>
 </head>
 <body>
   <header><div class="wrap">
-    <a class="logo" href="/">BLOCK<span>&amp;</span>PAY</a>
+    <a class="logo" href="/" style="--bp-in:#F6F0E4"><svg class="logo-mark" viewBox="0 0 54 40" aria-hidden="true"><path d="M14 3 H51 V37 H14 L2 20 Z" fill="currentColor"/><circle cx="11" cy="20" r="3.2" style="fill:var(--bp-in,#141414)"/><text x="20" y="30" font-family="Archivo Black, Arial Black, sans-serif" font-size="24" style="fill:var(--bp-in,#141414)">B</text><path d="M33 31 L49 9" stroke="#C8202A" stroke-width="4" stroke-linecap="round"/></svg>BLOCK<span>&amp;</span>PAY</a>
     <a class="small" href="/demo/">Essayer la démo →</a>
   </div></header>
 
