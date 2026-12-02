@@ -3,7 +3,7 @@
     ".read": false,
     "parties": {
       "$partie": {
-        ".write": "!data.exists() || !data.child('fin').exists()",
+        ".write": "!data.exists() || !data.child('partage').exists()",
         ".validate": "newData.hasChildren(['article', 'depart', 'mini', 'appareil'])"
       }
     },
