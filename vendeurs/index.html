@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Block&amp;Pay – Conditions vendeurs</title>
-  <meta name="theme-color" content="#1C1917">
+  <meta name="theme-color" content="#141414">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --bg: #F5F2ED; --white: #FBFAF7; --dark: #1C1917; --text: #1C1917; --accent: #6B4226; --sand: #D9B48F;
-      --muted: #8A7F72; --track: #E4DCD0; --green: #1E8449; --border: rgba(28,25,23,0.08); }
+    :root { --bg: #F6F0E4; --white: #FFFDF8; --dark: #141414; --text: #141414; --accent: #C8202A; --sand: #C8202A;
+      --muted: #8A7F72; --track: #E6DCCB; --green: #1E8449; --border: rgba(28,25,23,0.08); }
     body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; }
     header { background: var(--dark); height: 60px; padding: 0 24px; display: flex; align-items: center; }
-    .logo { display: inline-flex; align-items: center; font-weight: 800; font-size: 1.05rem; letter-spacing: .28em; color: #F5F2ED; text-decoration: none; }
+    .logo { display: inline-flex; align-items: center; font-weight: 800; font-size: 1.05rem; letter-spacing: .28em; color: #F6F0E4; text-decoration: none; }
     .logo span { color: var(--sand); }
     .logo svg { width: 26px; height: 26px; margin-right: 12px; }
     main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
     .tag { font-size: .72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
-    h1 { font-family: 'Lora', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; margin: 10px 0 14px; }
+    h1 { font-family: 'Archivo Black', 'Arial Black', sans-serif; font-style: italic; font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; margin: 10px 0 14px; }
     .lead { color: #4a4239; font-size: 1.05rem; }
     .note { margin-top: 18px; background: var(--white); border-left: 3px solid var(--accent); padding: 12px 16px; font-size: .9rem; color: #4a4239; }
-    h2 { font-family: 'Lora', Georgia, serif; font-weight: 400; font-size: 1.5rem; margin: 44px 0 12px; }
+    h2 { font-family: 'Archivo Black', 'Arial Black', sans-serif; font-weight: 400; font-size: 1.5rem; margin: 44px 0 12px; }
     h2 b { font-family: 'Inter', Arial, sans-serif; font-weight: 800; color: var(--accent); margin-right: 10px; }
     p, li { color: #3d3630; }
     ul { padding-left: 20px; margin-top: 6px; }
@@ -36,16 +36,21 @@
     tr.total td.n { color: var(--green); }
     .cols h3 { font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .small { font-size: .82rem; color: var(--muted); margin-top: 10px; }
-    .cta { background: var(--dark); color: #F5F2ED; padding: 32px 24px; margin-top: 48px; text-align: center; }
+    .cta { background: var(--dark); color: #F6F0E4; padding: 32px 24px; margin-top: 48px; text-align: center; }
     .cta p { color: #CFC6BA; }
     .cta a { color: var(--sand); font-weight: 600; }
     footer { text-align: center; font-size: .8rem; color: var(--muted); padding: 24px; }
     @media (max-width: 600px) { .cols { grid-template-columns: 1fr; } main { padding: 36px 16px 56px; } header { padding: 0 16px; } }
+  
+    /* Style étiquette (02/12/2026) */
+    * { font-synthesis: none; }
+    .logo, .header-logo, .footer-logo { font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: uppercase; display: inline-flex; align-items: center; }
+    .logo .logo-mark, .header-logo .logo-mark, .footer-logo .logo-mark, .logo svg { width: 34px !important; height: 26px !important; margin-right: 10px; flex: none; }
   </style>
 </head>
 <body>
   <header>
-    <a class="logo" href="/" aria-label="Block&amp;Pay"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 H18 V22 H28 V34 H35" fill="none" stroke="#F5F2ED" stroke-width="5" stroke-linecap="square"/><circle cx="40" cy="34" r="5" fill="#D9B48F"/></svg>BLOCK<span>&amp;</span>PAY</a>
+    <a class="logo" href="/" aria-label="Block&amp;Pay"><svg class="logo-mark" viewBox="0 0 54 40" aria-hidden="true"><path d="M14 3 H51 V37 H14 L2 20 Z" fill="currentColor"/><circle cx="11" cy="20" r="3.2" style="fill:var(--bp-in,#141414)"/><text x="20" y="30" font-family="Archivo Black, Arial Black, sans-serif" font-size="24" style="fill:var(--bp-in,#141414)">B</text><path d="M33 31 L49 9" stroke="#C8202A" stroke-width="4" stroke-linecap="round"/></svg>BLOCK<span>&amp;</span>PAY</a>
   </header>
 
   <main>

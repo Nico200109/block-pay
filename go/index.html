@@ -11,16 +11,16 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://blockandpay.fr/images/partage.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1C1917">
+  <meta name="theme-color" content="#141414">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --dark: #1C1917; --cream: #F5F2ED; --white: #FBFAF7; --sand: #D9B48F; --brown: #6B4226;
+    :root { --dark: #141414; --cream: #F6F0E4; --white: #FFFDF8; --sand: #C8202A; --brown: #C8202A;
       --muted: #8A7F72; --muted-dark: #CFC6BA; --green: #1E8449; --red: #E8A598;
-      --font-h: 'Lora', Georgia, serif; --font-b: 'Inter', Arial, sans-serif; }
+      --font-h: 'Archivo Black', 'Arial Black', sans-serif; --font-b: 'Inter', Arial, sans-serif; }
     html, body { background: var(--dark); }
     body { font-family: var(--font-b); color: var(--cream); line-height: 1.6; font-size: 16px;
       min-height: 100vh; display: flex; flex-direction: column; }
@@ -61,11 +61,16 @@
     dialog p { font-size: .88rem; margin-bottom: 8px; }
     dialog .close { margin-top: 6px; background: var(--dark); color: var(--white); border: 0; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
     @media (min-width: 900px) { main { padding-top: 32px; } }
+  
+    /* Style étiquette (02/12/2026) */
+    * { font-synthesis: none; }
+    .logo, .header-logo, .footer-logo { font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: uppercase; display: inline-flex; align-items: center; }
+    .logo .logo-mark, .header-logo .logo-mark, .footer-logo .logo-mark, .logo svg { width: 34px !important; height: 26px !important; margin-right: 10px; flex: none; }
   </style>
 </head>
 <body>
   <header>
-    <a class="logo" href="/" aria-label="Block&amp;Pay"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 H18 V22 H28 V34 H35" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><circle cx="40" cy="34" r="5" fill="#D9B48F"/></svg>BLOCK<span>&amp;</span>PAY</a>
+    <a class="logo" href="/" aria-label="Block&amp;Pay"><svg class="logo-mark" viewBox="0 0 54 40" aria-hidden="true"><path d="M14 3 H51 V37 H14 L2 20 Z" fill="currentColor"/><circle cx="11" cy="20" r="3.2" style="fill:var(--bp-in,#141414)"/><text x="20" y="30" font-family="Archivo Black, Arial Black, sans-serif" font-size="24" style="fill:var(--bp-in,#141414)">B</text><path d="M33 31 L49 9" stroke="#C8202A" stroke-width="4" stroke-linecap="round"/></svg>BLOCK<span>&amp;</span>PAY</a>
   </header>
 
   <main>

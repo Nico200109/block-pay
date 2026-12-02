@@ -14,236 +14,194 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Block&amp;Pay – Le prix baisse. Vous décidez quand bloquer.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1C1917">
+  <meta name="theme-color" content="#141414">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      /* Charte Block&Pay */
-      --bg: #F5F2ED; --white: #FBFAF7; --accent: #6B4226; --text: #1C1917; --dark: #1C1917;
-      --sand: #D9B48F; --muted: #8A7F72; --muted-dark: #CFC6BA; --track: #E4DCD0;
-      --border: rgba(28,25,23,0.08); --green: #1E8449; --red: #C0392B;
-      --font-h: 'Lora', Georgia, serif; --font-b: 'Inter', Arial, sans-serif; --font-p: 'Inter', Arial, sans-serif;
+      /* Charte Block&Pay : version étiquette */
+      --noir: #141414; --creme: #F6F0E4; --kraft: #D9C4A0; --rouge: #C8202A; --gris: #9a9388; --vert: #1E8449;
+      --font-t: 'Archivo Black', 'Arial Black', Inter, sans-serif; --font-m: 'Courier Prime', 'Courier New', monospace; --font-b: 'Inter', Arial, sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font-b); background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; }
-    a { color: var(--accent); }
+    body { background: var(--noir); color: var(--creme); font: 400 16px/1.55 var(--font-b); overflow-x: hidden; }
+    a { color: inherit; }
+    .kraft { background-color: var(--kraft); color: var(--noir);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-    header { background: var(--dark); height: 60px; padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-family: var(--font-p); font-weight: 800; font-size: 1.05rem; letter-spacing: .28em; color: #F5F2ED; text-decoration: none; }
-    .logo span { color: var(--sand); }
-    .logo { display: inline-flex; align-items: center; }
-    .logo-mark { width: 26px; height: 26px; flex-shrink: 0; margin-right: 12px; }
-    .header-link { font-size: .85rem; font-weight: 500; text-decoration: none; letter-spacing: .5px; color: var(--sand); }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; max-width: 1180px; margin: 0 auto; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font: 400 18px var(--font-t); text-decoration: none; color: var(--creme); }
+    .logo b { color: var(--rouge); font-weight: 400; }
+    .logo svg { width: 38px; height: 28px; flex: none; }
+    .header-link { font: 700 13px var(--font-m); color: var(--rouge); text-decoration: none; letter-spacing: .04em; }
 
-    main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 40px; }
-    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-    .badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); background: var(--white);
-      padding: 6px 14px; font-size: .72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
-    .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
-    h1 { font-family: var(--font-h); font-style: italic; font-weight: 400; font-size: clamp(2.4rem, 6vw, 4.2rem);
-      line-height: 1.08; margin: 22px 0 18px; }
-    h1 em { color: var(--accent); font-style: italic; }
-    .lead { font-size: 1.08rem; color: #4a4239; max-width: 34em; }
+    /* Héros */
+    .hero { padding-top: 28px; }
+    h1 { position: relative; z-index: 3; font: 400 clamp(40px, 11vw, 104px)/.92 var(--font-t); text-transform: uppercase; letter-spacing: -.025em; }
+    h1 span { display: block; color: var(--rouge); }
+    .zone { margin-top: -14px; padding: 40px 0 34px; position: relative; }
+    .zone .wrap { display: flex; gap: 22px; align-items: center; }
+    .photo { background: #fff; padding: 8px 8px 26px; box-shadow: 0 4px 12px rgba(0,0,0,.3); flex: none; transform: rotate(-2deg); }
+    .photo img { display: block; width: 150px; height: 160px; object-fit: cover; }
+    .tag { position: relative; background: var(--creme); color: var(--noir); padding: 20px 20px 20px 40px; flex: 1; max-width: 330px;
+      clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%); }
+    .hole { position: absolute; left: 15px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--noir); }
+    .tag-cat { font: 700 11px var(--font-m); letter-spacing: .08em; text-transform: uppercase; }
+    .tag-name { font: 800 16px var(--font-b); margin: 2px 0 8px; }
+    .olds { min-height: 26px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+    .old { font: 400 16px var(--font-m); color: #666; position: relative; }
+    .old::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 3px; background: var(--rouge); border-radius: 2px; transform: rotate(-4deg); }
+    .now { font: 700 clamp(40px, 10vw, 58px)/1 var(--font-m); letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .btn { display: block; width: 100%; text-align: center; font: 400 15px var(--font-t); text-transform: uppercase; letter-spacing: .04em;
+      padding: 15px; text-decoration: none; border: 0; cursor: pointer; }
+    .btn:disabled { cursor: default; }
+    .rouge { background: var(--rouge); color: #fff; }
+    .rouge:hover:not(:disabled) { background: #a8161f; }
+    .creme { background: var(--creme); color: var(--noir); }
+    .creme:hover { background: #fff; }
+    .stamp { position: absolute; right: 14px; top: 16px; font: 400 15px var(--font-t); color: var(--rouge); border: 3px solid var(--rouge);
+      padding: 2px 9px; letter-spacing: .12em; transform: rotate(-10deg); opacity: 0; transition: opacity .15s; }
+    .tag.bloque .stamp { opacity: 1; }
+    .tag-note { font: 400 12px var(--font-m); margin-top: 12px; color: #4a4339; }
 
-    form { margin-top: 30px; background: var(--white); border: 1px solid var(--border); padding: 22px; max-width: 480px; }
-    form label.t { font-weight: 600; font-size: .95rem; display: block; margin-bottom: 10px; }
-    .row { display: flex; gap: 8px; }
-    input[type=email] { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #d8d0c4; font: inherit; background: #fff; }
-    input[type=email]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-    button { background: var(--text); color: #fff; border: 0; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    button:hover { background: var(--accent); }
-    button:disabled { opacity: .6; cursor: default; }
-    .roles { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; font-size: .88rem; border: 0; }
-    .roles input { accent-color: var(--accent); }
-    .roles label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .consent { font-size: .75rem; color: var(--muted); margin-top: 12px; line-height: 1.5; }
-    .msg { margin-top: 12px; font-size: .9rem; font-weight: 500; min-height: 1.2em; }
-    .msg.ok { color: var(--green); } .msg.err { color: var(--red); }
+    /* Explication */
+    .phrase { padding: 46px 0 10px; font: 400 clamp(20px, 4.5vw, 30px)/1.3 var(--font-b); max-width: 820px; }
+    .phrase b { font-weight: 800; }
+    .phrase em { font-style: normal; color: var(--rouge); }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 40px; }
+    .cats span { font: 700 13px var(--font-m); border: 1.5px solid var(--creme); padding: 4px 10px; }
+    .btn-demo { max-width: 380px; }
+    .petit { font-size: 12px; color: var(--gris); margin-top: 10px; }
+
+    /* Liste d'attente */
+    .liste { margin-top: 46px; padding: 40px 0 46px; border-top: 1px dashed #3a3a3a; }
+    h2 { font: 400 clamp(26px, 6vw, 44px)/1 var(--font-t); text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 18px; }
+    .roles { display: flex; gap: 8px; margin-bottom: 10px; border: 0; }
+    .roles input { position: absolute; opacity: 0; pointer-events: none; }
+    .roles label { flex: 1; border: 1.5px solid var(--creme); padding: 12px; font: 700 14px var(--font-b); text-align: center; cursor: pointer; }
+    .roles input:checked + label { background: var(--creme); color: var(--noir); }
+    .roles input:focus-visible + label { outline: 2px solid var(--rouge); outline-offset: 2px; }
+    input[type=email] { width: 100%; padding: 15px; font: 400 16px var(--font-m); border: 0; background: var(--creme); color: var(--noir); margin-bottom: 10px; }
+    input[type=email]:focus { outline: 3px solid var(--rouge); outline-offset: -3px; }
+    .consent button { background: none; color: inherit; padding: 0; border: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+    .msg { margin-top: 12px; font-size: .95rem; font-weight: 600; min-height: 1.2em; }
+    .msg.ok { color: #5fd08a; } .msg.err { color: #ff6b73; }
     .hp { position: absolute; left: -9999px; }
 
-    /* Carte de démonstration animée */
-    .demo-card { background: var(--white); border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(60,40,20,.08); }
-    .demo-img { aspect-ratio: 4/3; background: #e9e3da center/cover no-repeat; position: relative; }
-    .demo-tag { position: absolute; top: 12px; left: 12px; background: var(--white); font-size: .68rem; font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; }
-    .demo-body { padding: 18px 20px 20px; }
-    .demo-cat { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-    .demo-name { font-family: var(--font-h); font-size: 1.2rem; margin: 2px 0 12px; }
-    .demo-prices { display: flex; align-items: baseline; gap: 12px; }
-    .demo-now { font-family: var(--font-p); font-weight: 800; font-size: 2.4rem; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
-    .demo-old { color: var(--muted); text-decoration: line-through; font-size: .95rem; }
-    .demo-off { color: var(--green); font-weight: 600; font-size: .9rem; }
-    .bar { height: 4px; background: var(--track); margin: 14px 0; overflow: hidden; }
-    .bar i { display: block; height: 100%; background: var(--accent); width: 100%; transition: width .2s linear; }
-    .demo-btn { width: 100%; padding: 13px; }
-    .demo-note { font-size: .72rem; color: var(--muted); text-align: center; margin-top: 10px; }
+    /* Nico */
+    .nico { padding: 40px 0 50px; }
+    .nico .wrap { display: flex; gap: 18px; align-items: center; }
+    .initiale { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--noir); color: var(--creme);
+      display: flex; align-items: center; justify-content: center; font: 400 26px var(--font-t); }
+    .nico p { font-size: 17px; max-width: 620px; }
+    .nico .sign { font: 700 14px var(--font-m); margin-top: 6px; }
 
-    section.how { margin-top: 80px; }
-    h2 { font-family: var(--font-h); font-weight: 400; font-size: 2rem; margin-bottom: 26px; }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .step { background: var(--white); border: 1px solid var(--border); padding: 20px; }
-    .step b { font-family: var(--font-p); font-weight: 800; font-size: 2.2rem; letter-spacing: -.02em; color: var(--accent); display: block; line-height: 1; margin-bottom: 8px; }
-    .step h3 { font-size: 1rem; margin-bottom: 4px; }
-    .step p { font-size: .9rem; color: #5a5148; }
-    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-    .cats span { border: 1px solid #d8d0c4; padding: 4px 12px; font-size: .82rem; background: var(--white); }
+    footer { padding: 26px 0 34px; font-size: 13px; color: var(--gris); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+    footer button { background: none; color: inherit; padding: 0; border: 0; font: inherit; text-decoration: underline; cursor: pointer; }
 
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .btn-demo { display: inline-block; background: var(--accent); color: #fff; padding: 13px 24px; font-weight: 600; text-decoration: none; }
-    .btn-demo:hover { background: var(--text); }
-    .btn-how { display: inline-block; border: 1px solid #cfc5b8; color: var(--text); padding: 12px 20px; font-weight: 500; text-decoration: none; background: var(--white); }
-    .btn-how:hover { border-color: var(--text); }
-    .demo-warn { font-size: .75rem; color: var(--muted); margin-top: 8px; }
-    section.why { margin-top: 80px; }
-    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .why-col { background: var(--white); border: 1px solid var(--border); padding: 24px; }
-    .why-col h3 { font-family: var(--font-h); font-weight: 400; font-size: 1.3rem; margin-bottom: 10px; }
-    .why-col ul { list-style: none; font-size: .95rem; }
-    .why-col li { padding: 4px 0 4px 22px; position: relative; color: #4a4239; }
-    .why-col li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
-    .why-pro { margin-top: 14px; font-size: .9rem; }
-    .final-cta { text-align: center; margin-top: 36px; }
-    .signature { background: var(--dark); color: #F5F2ED; text-align: center; padding: 72px 24px; }
-    .signature p.s { font-family: var(--font-h); font-style: italic; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
-    .signature p.s em { color: var(--sand); }
-    .signature p.sub { color: var(--muted-dark); font-size: .95rem; margin-bottom: 26px; }
-    .signature .btn-demo { background: var(--sand); color: var(--dark); }
-    .signature .btn-demo:hover { background: #F5F2ED; }
-    footer { max-width: 1080px; margin: 0 auto; padding: 30px 24px 50px; font-size: .8rem; color: var(--muted);
-      display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; border-top: 1px solid var(--border); }
-    footer button { background: none; color: var(--muted); padding: 0; font-weight: 400; text-decoration: underline; }
-    footer button:hover { background: none; color: var(--accent); }
-    dialog { max-width: 560px; width: calc(100% - 32px); border: 0; padding: 28px; margin: auto; }
-    dialog::backdrop { background: rgba(0,0,0,.45); }
-    dialog h3 { font-family: var(--font-h); font-weight: 400; font-size: 1.4rem; margin-bottom: 12px; }
+    dialog { max-width: 560px; width: calc(100% - 32px); border: 0; padding: 28px; margin: auto; background: var(--creme); color: var(--noir); }
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+    dialog h3 { font: 400 22px var(--font-t); text-transform: uppercase; margin-bottom: 12px; }
     dialog p { font-size: .9rem; margin-bottom: 10px; }
-    dialog .close { margin-top: 8px; }
+    dialog .close { margin-top: 8px; background: var(--noir); color: var(--creme); border: 0; padding: 10px 18px; font: 400 13px var(--font-t); text-transform: uppercase; cursor: pointer; }
 
-    @media (max-width: 860px) {
-      main { padding-top: 36px; }
-      .hero { grid-template-columns: 1fr; gap: 36px; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .why-grid { grid-template-columns: 1fr; }
+    @media (min-width: 900px) {
+      .hero { padding-top: 40px; }
+      .zone { margin-top: -40px; padding: 70px 0 50px; }
+      .zone .wrap { justify-content: flex-end; gap: 30px; }
+      .photo img { width: 230px; height: 240px; }
+      .tag { max-width: 400px; padding: 28px 28px 28px 52px; }
+      .liste .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
     }
     @media (max-width: 480px) {
-      .row { flex-direction: column; }
-      .steps { grid-template-columns: 1fr; }
-      header { padding: 0 16px; }
-      main, footer { padding-left: 16px; padding-right: 16px; }
+      .zone .wrap { flex-direction: column; align-items: stretch; }
+      .photo { position: absolute; right: 22px; top: -58px; transform: rotate(4deg); padding: 5px 5px 14px; z-index: 2; }
+      .photo img { width: 96px; height: 100px; }
+      .tag { max-width: none; }
+      .stamp { top: auto; bottom: 122px; right: 12px; }
+      .header-link { font-size: 12px; }
     }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <header>
-    <a class="logo" href="/" aria-label="Block&amp;Pay"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 H18 V22 H28 V34 H35" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><circle cx="40" cy="34" r="5" fill="#D9B48F"/></svg>BLOCK<span>&amp;</span>PAY</a>
+    <a class="logo" href="/" aria-label="Block&amp;Pay"><svg viewBox="0 0 54 40" aria-hidden="true"><path d="M14 3 H51 V37 H14 L2 20 Z" fill="#F6F0E4"/><circle cx="11" cy="20" r="3.2" fill="#141414"/><text x="20" y="30" font-family="Archivo Black, Arial Black, sans-serif" font-size="24" fill="#141414">B</text><path d="M33 31 L49 9" stroke="#C8202A" stroke-width="4" stroke-linecap="round"/></svg><span>BLOCK<b>&amp;</b>PAY</span></a>
     <a class="header-link" href="/demo/">Voir la démo →</a>
   </header>
 
   <main>
-    <div class="hero">
-      <div>
-        <div class="badge"><i></i> Lancement prochainement</div>
-        <h1>Le prix baisse.<br><em>Vous décidez quand bloquer.</em></h1>
-        <p class="lead">Block&amp;Pay est un site de vente français où le prix de chaque article baisse en direct.
-          Vintage, sneakers, collectors, bijoux : attendez le bon moment, bloquez votre prix… avant que quelqu'un d'autre ne le fasse.</p>
-        <div class="hero-cta">
-          <a class="btn-demo" href="/demo/">Essayer la démo</a>
-          <a class="btn-how" href="#comment">Comment ça marche</a>
+    <section class="hero" aria-label="Le prix baisse">
+      <div class="wrap"><h1>Le prix baisse.<span>Vous décidez quand bloquer.</span></h1></div>
+      <div class="zone kraft">
+        <div class="wrap">
+          <div class="photo"><img id="tag-img" src="images/jordan1.jpg" alt="Air Jordan 1 (exemple)" width="230" height="240"></div>
+          <div class="tag" id="tag" aria-label="Exemple de vente à prix dégressif">
+            <span class="hole"></span>
+            <div class="tag-cat" id="tag-cat">Sneakers · Article unique</div>
+            <div class="tag-name" id="tag-name">Air Jordan 1 · Retro High</div>
+            <div class="olds" id="tag-olds"></div>
+            <div class="now" id="tag-now">120,00 €</div>
+            <button type="button" class="btn rouge" id="tag-btn" style="margin-top:14px">Bloquer ce prix</button>
+            <div class="stamp" aria-hidden="true">BLOQUÉ</div>
+            <p class="tag-note">Exemple au rythme réel : −0,05 € toutes les 200 ms. Les ventes ouvriront au lancement.</p>
+          </div>
         </div>
-        <p class="demo-warn">Démo interactive : aucun achat réel. N'entrez pas votre vraie carte bancaire.</p>
+      </div>
+    </section>
 
+    <div class="wrap">
+      <p class="phrase">Sur Block&amp;Pay, site de vente français, le prix de chaque article <b>baisse en direct</b>, sous les yeux de tout le monde. <em>Le premier qui clique l'emporte</em> et a 3 minutes pour payer. Attendre encore… ou bloquer maintenant ?</p>
+      <div class="cats"><span>Vintage</span><span>Friperie</span><span>Sneakers</span><span>Collectors</span><span>Bijoux</span><span>Accessoires</span></div>
+      <a class="btn creme btn-demo" href="/demo/">Essayer la démo →</a>
+      <p class="petit">Démo interactive : aucun achat réel. N'entrez pas votre vraie carte bancaire.</p>
+    </div>
+
+    <section class="liste" aria-labelledby="wl-t">
+      <div class="wrap">
+        <h2 id="wl-t">Soyez là<br>à l'ouverture.</h2>
         <form id="wl" novalidate>
-          <label class="t" for="wl-email">Soyez prévenu de l’ouverture des ventes</label>
           <fieldset class="roles">
             <legend class="hp">Vous êtes</legend>
-            <label><input type="radio" name="wl-role" value="acheteur" checked> Je veux acheter</label>
-            <label><input type="radio" name="wl-role" value="vendeur"> Je suis vendeur (boutique)</label>
+            <input type="radio" name="wl-role" id="r-a" value="acheteur" checked><label for="r-a">Je veux acheter</label>
+            <input type="radio" name="wl-role" id="r-v" value="vendeur"><label for="r-v">Je suis une boutique</label>
           </fieldset>
-          <div class="row">
-            <input type="email" id="wl-email" placeholder="votre@email.fr" autocomplete="email" required>
-            <button type="submit" id="wl-btn">Me prévenir</button>
-          </div>
+          <label class="hp" for="wl-email">Votre e-mail</label>
+          <input type="email" id="wl-email" placeholder="votre@email.fr" autocomplete="email" required>
+          <button type="submit" class="btn rouge" id="wl-btn">Me prévenir</button>
           <input type="text" class="hp" id="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="consent">Votre e-mail sert uniquement à vous prévenir du lancement de Block&amp;Pay. Pas de spam, désinscription sur simple demande.
-            <button type="button" class="linklike" onclick="openDlg('dlg-privacy')" style="background:none;color:inherit;padding:0;font-weight:400;text-decoration:underline">En savoir plus</button>.</p>
+          <p class="petit consent">Votre e-mail sert uniquement à vous prévenir du lancement de Block&amp;Pay. Pas de spam, désinscription sur simple demande.
+            <button type="button" onclick="openDlg('dlg-privacy')">En savoir plus</button>.</p>
           <p class="msg" id="wl-msg" role="status"></p>
         </form>
       </div>
-
-      <div>
-        <div class="demo-card" aria-label="Exemple de vente à prix dégressif">
-          <div class="demo-img" id="demo-img"><span class="demo-tag">Article unique</span></div>
-          <div class="demo-body">
-            <div class="demo-cat" id="demo-cat">Sneakers</div>
-            <div class="demo-name" id="demo-name">Air Jordan 1</div>
-            <div class="demo-prices">
-              <span class="demo-now" id="demo-now">120,00 €</span>
-              <span class="demo-old" id="demo-old">120 €</span>
-              <span class="demo-off" id="demo-off"></span>
-            </div>
-            <div class="bar"><i id="demo-bar"></i></div>
-            <button type="button" class="demo-btn" id="demo-btn">Bloquer ce prix</button>
-            <p class="demo-note">Exemple animé au rythme réel : −0,05 € toutes les 200 ms. Les ventes ouvriront au lancement.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section class="how" id="comment" aria-labelledby="how-t">
-      <h2 id="how-t">Comment ça marche</h2>
-      <div class="steps">
-        <div class="step"><b>01</b><h3>Le vendeur fixe ses prix</h3><p>Un prix de départ et un prix minimum qu'il choisit lui-même.</p></div>
-        <div class="step"><b>02</b><h3>Le prix baisse en direct</h3><p>Tout le monde voit la même baisse, en temps réel.</p></div>
-        <div class="step"><b>03</b><h3>Vous bloquez le prix</h3><p>Le premier qui clique l'emporte et a 3 minutes pour payer.</p></div>
-        <div class="step"><b>04</b><h3>Paiement sécurisé</h3><p>Par carte, puis le vendeur expédie votre article.</p></div>
-      </div>
-      <div class="cats"><span>Vintage</span><span>Friperie</span><span>Sneakers</span><span>Collectors</span><span>Bijoux</span><span>Accessoires</span></div>
     </section>
 
-    <section class="why" aria-labelledby="why-t">
-      <h2 id="why-t">Pourquoi c'est différent</h2>
-      <div class="why-grid">
-        <div class="why-col">
-          <h3>Pour les acheteurs</h3>
-          <ul>
-            <li>Payez souvent moins que le prix affiché au départ</li>
-            <li>Des articles souvent uniques, sélectionnés par des boutiques</li>
-            <li>Pas de négociation ni d'attente de réponse : vous décidez seul</li>
-            <li>Le petit frisson : attendre encore… ou bloquer maintenant ?</li>
-          </ul>
-        </div>
-        <div class="why-col">
-          <h3>Pour les vendeurs</h3>
-          <ul>
-            <li>Des ventes rapides grâce à l'effet d'urgence</li>
-            <li>Un prix minimum fixé par le vendeur : jamais en dessous</li>
-            <li>Pas d'abonnement : une commission seulement en cas de vente</li>
-          </ul>
-          <p class="why-pro">Vous êtes commerçant ? <a href="mailto:contact@blockandpay.fr?subject=Vendre%20sur%20Block%26Pay">Écrivez-nous</a>.</p>
+    <section class="nico kraft" aria-label="Qui est derrière Block&amp;Pay">
+      <div class="wrap">
+        <div class="initiale" aria-hidden="true">N</div>
+        <div>
+          <p>Je suis Nico, du Nord de la France. Je construis Block&amp;Pay seul, le soir et le week-end.</p>
+          <p class="sign">Nico · <a href="mailto:contact@blockandpay.fr">contact@blockandpay.fr</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <section class="signature" aria-label="Block&amp;Pay">
-    <p class="s">Le prix baisse.<br><em>Vous décidez quand bloquer.</em></p>
-    <p class="sub">Attendre encore… ou bloquer maintenant ?</p>
-    <a class="btn-demo" href="/demo/">Essayer la démo</a>
-  </section>
-
   <footer>
-    <span>© 2026 Block&amp;Pay — Fait en France</span>
-    <span>
-      <button type="button" onclick="openDlg('dlg-legal')">Mentions légales</button> ·
-      <button type="button" onclick="openDlg('dlg-privacy')">Confidentialité</button> ·
-      <a href="mailto:contact@blockandpay.fr" style="color:inherit">contact@blockandpay.fr</a>
-    </span>
+    <div class="wrap">
+      <span>© 2026 Block&amp;Pay · Fait dans le Nord</span>
+      <span>
+        Vous êtes commerçant ? <a href="mailto:contact@blockandpay.fr?subject=Vendre%20sur%20Block%26Pay">Écrivez-nous</a> ·
+        <button type="button" onclick="openDlg('dlg-legal')">Mentions légales</button> ·
+        <button type="button" onclick="openDlg('dlg-privacy')">Confidentialité</button>
+      </span>
+    </div>
   </footer>
 
   <dialog id="dlg-legal">
@@ -292,7 +250,7 @@
     const form = document.getElementById('wl'), msg = document.getElementById('wl-msg'), btn = document.getElementById('wl-btn');
     let sent = false;
     try { if (localStorage.getItem('bp_waitlist') === '1') { sent = true; } } catch (e) {}
-    if (sent) { msg.className = 'msg ok'; msg.textContent = 'Vous êtes déjà inscrit — on vous prévient au lancement.'; }
+    if (sent) { msg.className = 'msg ok'; msg.textContent = 'Vous êtes déjà inscrit : on vous prévient au lancement.'; }
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -320,7 +278,7 @@
         .finally(function () { btn.disabled = false; });
     });
 
-    // ---------- Carte animée : le prix baisse ----------
+    // ---------- Étiquette animée : le prix baisse ----------
     const items = [
       { name: 'Air Jordan 1 · Retro High', cat: 'Sneakers', img: 'images/jordan1.jpg', start: 120, min: 70 },
       { name: 'Veste en jean Levi’s · Années 90', cat: 'Vintage', img: 'images/veste-jean.webp', start: 85, min: 35 },
@@ -329,13 +287,20 @@
     ];
     const el = id => document.getElementById(id);
     const fmt = v => v.toFixed(2).replace('.', ',') + ' €';
-    let idx = 0, price = 0, cur = null, timer = null, locked = false;
+    let idx = 0, price = 0, cur = null, timer = null, locked = false, nextMark = 0;
 
+    function addOld(v) { // l'ancien prix est rayé au feutre
+      const o = el('tag-olds');
+      o.insertAdjacentHTML('beforeend', '<span class="old">' + v + ' €</span>');
+      while (o.children.length > 3) o.removeChild(o.firstChild);
+    }
     function startItem() {
       cur = items[idx % items.length]; idx++; locked = false; price = cur.start;
-      el('demo-img').style.backgroundImage = 'url("' + cur.img + '")';
-      el('demo-cat').textContent = cur.cat; el('demo-name').textContent = cur.name;
-      el('demo-old').textContent = cur.start + ' €'; el('demo-btn').textContent = 'Bloquer ce prix'; el('demo-btn').disabled = false;
+      el('tag-img').src = cur.img; el('tag-img').alt = cur.name + ' (exemple)';
+      el('tag-cat').textContent = cur.cat + ' · Article unique'; el('tag-name').textContent = cur.name;
+      el('tag-olds').innerHTML = ''; addOld(cur.start); nextMark = cur.start - 1;
+      el('tag').classList.remove('bloque');
+      el('tag-btn').textContent = 'Bloquer ce prix'; el('tag-btn').disabled = false;
       render();
       clearInterval(timer);
       timer = setInterval(tick, 200);
@@ -343,24 +308,21 @@
     function tick() {
       if (locked) return;
       price = Math.max(cur.min, Math.round((price - 0.05) * 100) / 100); // même rythme que la vraie plateforme : −0,05 € toutes les 200 ms
+      if (price <= nextMark) { addOld(nextMark); nextMark -= 1; }
       render();
-      if (price <= cur.min) { clearInterval(timer); el('demo-btn').textContent = 'Prix minimum atteint'; el('demo-btn').disabled = true; setTimeout(startItem, 2500); }
+      if (price <= cur.min) { clearInterval(timer); el('tag-btn').textContent = 'Prix minimum atteint'; el('tag-btn').disabled = true; setTimeout(startItem, 2500); }
     }
-    function render() {
-      el('demo-now').textContent = fmt(price);
-      const off = Math.round((1 - price / cur.start) * 100);
-      el('demo-off').textContent = off > 0 ? '−' + off + ' %' : '';
-      el('demo-bar').style.width = ((price - cur.min) / (cur.start - cur.min) * 100) + '%';
-    }
-    el('demo-btn').addEventListener('click', function () {
+    function render() { el('tag-now').textContent = fmt(price); }
+    el('tag-btn').addEventListener('click', function () {
       if (locked) return;
       locked = true; clearInterval(timer);
-      this.textContent = 'Bloqué à ' + fmt(price) + ' ✓';
+      el('tag').classList.add('bloque');
+      this.textContent = 'Bloqué · 3:00 pour payer';
       this.disabled = true;
-      setTimeout(startItem, 2500);
+      setTimeout(startItem, 3000);
     });
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      cur = items[0]; price = 92; el('demo-img').style.backgroundImage = 'url("' + cur.img + '")'; render();
+      cur = items[0]; price = 98.40; addOld(120); addOld(110); addOld(99); render();
     } else { startItem(); }
   </script>
 </body>
