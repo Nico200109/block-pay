@@ -9,8 +9,8 @@
     },
     "reponses": {
       "$reponse": {
-        ".write": "!data.exists()",
-        ".validate": "newData.child('note').isNumber() && newData.child('note').val() >= 1 && newData.child('note').val() <= 5"
+        ".write": "!data.exists() || !data.child('fin').exists()",
+        ".validate": "newData.hasChildren(['partie', 'ts']) && (!newData.child('prixIdeal').exists() || (newData.child('prixIdeal').isNumber() && newData.child('prixIdeal').val() >= 0 && newData.child('prixIdeal').val() < 10000))"
       }
     }
   }

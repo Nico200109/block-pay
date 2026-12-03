@@ -58,7 +58,7 @@
     .pick select:focus { outline: 3px solid var(--rouge); outline-offset: -3px; }
     .pick .prev { display: flex; gap: 14px; align-items: center; margin: 14px 0; }
     .pick .prev .pol { background: #fff; padding: 4px 4px 12px; box-shadow: 0 3px 8px rgba(0,0,0,.25); transform: rotate(-3deg); flex: none; }
-    .pick .prev img { width: 74px; height: 74px; object-fit: contain; display: block; background: #fff; }
+    .pick .prev img { width: 74px; height: 74px; object-fit: contain; display: block; background: #E8E8E8; }
     .pick .prev .cat { font: 700 11px var(--font-m); letter-spacing: .08em; text-transform: uppercase; }
     .pick .prev .name { font: 800 15px/1.25 var(--font-b); margin: 2px 0 4px; }
     .pick .prev .from { font: 400 14px var(--font-m); }
@@ -79,7 +79,7 @@
     /* Écran 2 : partie */
     .card { position: relative; padding: 14px 14px 16px; }
     .pola { background: #fff; padding: 6px 6px 18px; box-shadow: 0 4px 12px rgba(0,0,0,.3); transform: rotate(-2deg); width: fit-content; max-width: 78%; margin: 0 auto -10px; position: relative; z-index: 1; }
-    .pola img { display: block; height: min(30vh, 260px); width: min(62vw, 280px); object-fit: contain; background: #fff; }
+    .pola img { display: block; height: min(30vh, 260px); width: min(62vw, 280px); object-fit: contain; background: #E8E8E8; }
     .tag { position: relative; z-index: 2; background: var(--creme); color: var(--noir); padding: 14px 14px 12px 36px;
       clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%); }
     .hole { position: absolute; left: 13px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--noir); }
@@ -132,39 +132,44 @@
     .result .sub { font-size: .92rem; margin-top: 8px; color: var(--creme); }
     .won { padding: 16px 14px; margin-top: 16px; text-align: left; }
     .won .row-w { display: flex; gap: 12px; align-items: center; }
-    .won .row-w img { width: 52px; height: 52px; object-fit: contain; background: #fff; flex: none; }
+    .won .row-w img { width: 52px; height: 52px; object-fit: contain; background: #E8E8E8; flex: none; }
     .won .price { font-size: 34px; margin-top: 4px; }
     .won .stamp { opacity: 1; transform: rotate(-10deg); bottom: 12px; }
     .won .note { font: 400 12px var(--font-m); color: var(--gris-f); margin-top: 8px; padding-right: 120px; }
     .btns { display: grid; gap: 10px; margin-top: 16px; }
 
-    /* Questionnaire */
-    form.quiz { background: var(--creme); color: var(--noir); padding: 18px 14px 18px; margin-top: 18px; text-align: left; }
-    .quiz .intro { font: 400 13px var(--font-m); color: var(--gris-f); margin: 6px 0 4px; }
-    .q { border: 0; margin-top: 16px; }
-    .q legend, .q > label.lab { font: 800 15px var(--font-b); margin-bottom: 8px; display: block; }
-    .q legend small, .q label.lab small { font-weight: 400; color: var(--gris-f); }
-    .stars { display: flex; gap: 6px; }
-    .stars label { flex: 1; }
-    .opt input { position: absolute; opacity: 0; pointer-events: none; }
-    .opt span { display: block; border: 1.5px solid var(--noir); background: transparent; padding: 9px 8px; text-align: center; font: 600 14px var(--font-b); cursor: pointer; user-select: none; }
-    .stars .opt span { font: 700 18px var(--font-m); padding: 9px 0; }
-    .opt input:checked + span { background: var(--noir); color: var(--creme); }
-    .opt input:focus-visible + span { outline: 2px solid var(--rouge); outline-offset: 1px; }
-    .scale-legend { display: flex; justify-content: space-between; font: 400 12px var(--font-m); color: var(--gris-f); margin-top: 4px; }
-    .row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .row .opt { flex: 1 1 auto; }
-    .quiz textarea, .quiz input[type=email] { width: 100%; padding: 12px; font: 400 16px var(--font-m); border: 1.5px solid var(--noir); background: #fff; color: var(--noir); border-radius: 0; }
-    .quiz textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
-    .quiz textarea:focus, .quiz input[type=email]:focus { outline: 3px solid var(--rouge); outline-offset: -3px; }
-    .consent-box { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: .8rem; }
-    .consent-box input { margin-top: 3px; width: 17px; height: 17px; flex: none; accent-color: var(--noir); }
-    .quiz .msg { margin-top: 10px; font-size: .88rem; font-weight: 600; min-height: 1.2em; }
+    /* Questionnaire : une question par écran */
+    form.quiz { background: var(--creme); color: var(--noir); padding: 14px 14px 18px; margin-top: 18px; text-align: left; }
+    .qhead { display: flex; justify-content: space-between; align-items: center; font: 700 12px var(--font-m); letter-spacing: .06em; text-transform: uppercase; color: var(--gris-f); margin-bottom: 10px; }
+    .skip { background: none; border: 0; font: 700 13px var(--font-m); color: var(--noir); text-decoration: underline; cursor: pointer; padding: 6px 0 6px 12px; }
+    .step h2 { font-size: clamp(20px, 5.6vw, 24px); line-height: 1.08; }
+    .hint { font: 400 13px var(--font-m); color: var(--gris-f); margin-top: 6px; }
+    .big-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+    .big-opts.cinq { grid-template-columns: repeat(5, 1fr); }
+    .big-opts.cinq .opt-b { font: 700 22px var(--font-m); padding: 14px 0; }
+    .quiz textarea.txt { resize: vertical; min-height: 84px; margin-top: 12px; }
+    .opt-b { font: 400 16px var(--font-t); text-transform: uppercase; padding: 18px 4px; border: 2px solid var(--noir); background: transparent; color: var(--noir); cursor: pointer; }
+    .opt-b:focus-visible, .chip:focus-visible { outline: 3px solid var(--rouge); outline-offset: 1px; }
+    .euro { display: flex; align-items: center; gap: 8px; margin: 14px 0 12px; }
+    .euro input { flex: 1; min-width: 0; padding: 12px 14px; font: 700 30px var(--font-m); border: 2px solid var(--noir); background: #fff; color: var(--noir); border-radius: 0; }
+    .euro span { font: 700 30px var(--font-m); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .chip { font: 600 15px var(--font-b); padding: 11px 14px; border: 2px solid var(--noir); background: transparent; color: var(--noir); cursor: pointer; flex: 1 1 auto; }
+    .chip[aria-pressed="true"] { background: var(--noir); color: var(--creme); }
+    @media (hover: hover) { .opt-b:hover, .chip:hover { background: var(--noir); color: var(--creme); } }
+    .lab { font: 800 14px var(--font-b); margin-top: 14px; }
+    .lab small { font-weight: 400; color: var(--gris-f); }
+    .quiz .txt, .quiz input[type=email] { width: 100%; padding: 13px 12px; font: 400 16px var(--font-m); border: 2px solid var(--noir); background: #fff; color: var(--noir); border-radius: 0; margin-bottom: 10px; }
+    .quiz .txt:focus, .quiz input[type=email]:focus, .euro input:focus { outline: 3px solid var(--rouge); outline-offset: -3px; }
+    .consent-box { display: flex; gap: 8px; align-items: flex-start; font-size: .8rem; }
+    .consent-box input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--noir); }
+    .quiz .msg { margin: 8px 0 4px; font-size: .88rem; font-weight: 600; min-height: 1.2em; }
     .quiz .msg.err { color: var(--rouge); }
-    .quiz .send { margin-top: 12px; }
     .hp { position: absolute; left: -9999px; }
     .thanks { margin-top: 20px; text-align: center; }
     .thanks p { font-size: .92rem; margin-top: 8px; }
+    .share-box { margin-top: 22px; text-align: center; }
+    .share-box p { font-size: .92rem; margin-top: 6px; }
     .share-preview { margin-top: 14px; background: var(--creme); color: var(--noir); padding: 12px 14px; font: 400 14px/1.45 var(--font-m); text-align: left; }
     .copied { font: 700 13px var(--font-m); color: #5fd08a; min-height: 1.2em; margin-top: 6px; text-align: center; }
 
@@ -256,74 +261,95 @@
         <p class="sub">Sur Block&amp;Pay, c'est pareil : le premier qui clique l'emporte.</p>
       </div>
 
-      <!-- Questionnaire -->
+      <!-- Questionnaire : une question par écran, « Passer » partout, puis l'e-mail (facultatif).
+           Il n'est posé en entier qu'une fois par appareil ; ensuite, une seule question rapide par partie gagnée. -->
       <form class="quiz" id="quiz" novalidate hidden>
-        <h2>Votre avis compte</h2>
-        <p class="intro">5 questions, 1 minute. Elles nous aident à préparer le vrai site.</p>
+        <div class="qhead"><span id="q-count"></span><button type="button" class="skip" id="q-skip">Passer</button></div>
 
-        <fieldset class="q">
-          <legend>1. Comment avez-vous trouvé le jeu ?</legend>
-          <div class="stars" role="radiogroup">
-            <label class="opt"><input type="radio" name="note" value="1"><span>1</span></label>
-            <label class="opt"><input type="radio" name="note" value="2"><span>2</span></label>
-            <label class="opt"><input type="radio" name="note" value="3"><span>3</span></label>
-            <label class="opt"><input type="radio" name="note" value="4"><span>4</span></label>
-            <label class="opt"><input type="radio" name="note" value="5"><span>5</span></label>
+        <div class="step" data-step="1" data-type="un" data-champ="note" hidden>
+          <h2>Le jeu vous a plu ?</h2>
+          <p class="hint">De 1 (pas du tout) à 5 (j'ai adoré).</p>
+          <div class="big-opts cinq">
+            <button type="button" class="opt-b" data-v="1">1</button><button type="button" class="opt-b" data-v="2">2</button><button type="button" class="opt-b" data-v="3">3</button><button type="button" class="opt-b" data-v="4">4</button><button type="button" class="opt-b" data-v="5">5</button>
           </div>
-          <div class="scale-legend"><span>Pas du tout</span><span>J'ai adoré</span></div>
-        </fieldset>
-
-        <fieldset class="q">
-          <legend>2. Achèteriez-vous pour de vrai sur Block&amp;Pay ?</legend>
-          <div class="row">
-            <label class="opt"><input type="radio" name="acheterait" value="oui"><span>Oui</span></label>
-            <label class="opt"><input type="radio" name="acheterait" value="peut-etre"><span>Peut-être</span></label>
-            <label class="opt"><input type="radio" name="acheterait" value="non"><span>Non</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="q">
-          <legend>3. Qu'est-ce qui vous a gêné ? <small>(plusieurs choix possibles)</small></legend>
-          <div class="row">
-            <label class="opt"><input type="checkbox" name="gene" value="trop-lent"><span>Ça baisse trop lentement</span></label>
-            <label class="opt"><input type="checkbox" name="gene" value="trop-rapide"><span>Ça baisse trop vite</span></label>
-            <label class="opt"><input type="checkbox" name="gene" value="robot"><span>Le robot</span></label>
-            <label class="opt"><input type="checkbox" name="gene" value="pas-clair"><span>Pas clair</span></label>
-            <label class="opt"><input type="checkbox" name="gene" value="rien"><span>Rien</span></label>
-          </div>
-          <textarea id="q-gene-txt" maxlength="500" placeholder="Autre chose ? (facultatif)"></textarea>
-        </fieldset>
-
-        <fieldset class="q">
-          <legend>4. Quels articles aimeriez-vous trouver ? <small>(plusieurs choix possibles)</small></legend>
-          <div class="row">
-            <label class="opt"><input type="checkbox" name="cat" value="vintage"><span>Vintage</span></label>
-            <label class="opt"><input type="checkbox" name="cat" value="sneakers"><span>Sneakers</span></label>
-            <label class="opt"><input type="checkbox" name="cat" value="collectors"><span>Collectors</span></label>
-            <label class="opt"><input type="checkbox" name="cat" value="bijoux"><span>Bijoux</span></label>
-            <label class="opt"><input type="checkbox" name="cat" value="autre"><span>Autre</span></label>
-          </div>
-        </fieldset>
-
-        <div class="q">
-          <label class="lab" for="q-email">5. Être prévenu de la première vraie vente ? <small>(facultatif)</small></label>
-          <input type="email" id="q-email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" maxlength="200">
-          <label class="consent-box"><input type="checkbox" id="q-consent"><span>J'accepte que Block&amp;Pay utilise mon e-mail uniquement pour me prévenir de ses ventes. Désinscription sur simple demande. <button type="button" class="linklike" onclick="openDlg('dlg-privacy')">En savoir plus</button></span></label>
         </div>
-        <input type="text" class="hp" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <p class="msg" id="q-msg" role="status"></p>
-        <button type="submit" class="btn rouge send" id="q-send">Envoyer mon avis</button>
+        <div class="step" data-step="2" data-type="un" data-champ="acheterait" hidden>
+          <h2 id="q-achat">À ce prix, vous l'auriez acheté pour de vrai ?</h2>
+          <div class="big-opts">
+            <button type="button" class="opt-b" data-v="oui">Oui</button>
+            <button type="button" class="opt-b" data-v="peut-etre">Peut-être</button>
+            <button type="button" class="opt-b" data-v="non">Non</button>
+          </div>
+        </div>
+
+        <div class="step" data-step="3" data-type="prix" data-champ="prixIdeal" hidden>
+          <h2 id="q-prix-titre">Selon vous, quel est le bon prix pour cet article ?</h2>
+          <p class="hint" id="q-prix-aide"></p>
+          <div class="euro"><input type="number" id="q-prix" inputmode="decimal" min="0" max="9999" step="0.5" placeholder="ex. 30" aria-label="Prix en euros"><span>€</span></div>
+          <button type="button" class="btn rouge next">Valider</button>
+        </div>
+
+        <div class="step" data-step="4" data-type="plusieurs" data-champ="gene" hidden>
+          <h2>Qu'est-ce qui vous a gêné ?</h2>
+          <p class="hint">Plusieurs choix possibles.</p>
+          <div class="chips">
+            <button type="button" class="chip" aria-pressed="false" data-v="trop-rapide">Trop rapide</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="trop-lent">Trop lent</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="peur-robot">Peur que le robot gagne</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="pas-clair">Pas clair</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="pas-confiance">Je ne fais pas confiance</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="rien">Rien</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="autre">Autre</button>
+          </div>
+          <input type="text" class="txt" id="q-autre" maxlength="200" placeholder="Dites-nous quoi (facultatif)" hidden>
+          <button type="button" class="btn rouge next">Valider</button>
+        </div>
+
+        <div class="step" data-step="5" data-type="plusieurs" data-champ="categories" hidden>
+          <h2>Quels articles aimeriez-vous trouver ?</h2>
+          <p class="hint">Plusieurs choix possibles.</p>
+          <div class="chips">
+            <button type="button" class="chip" aria-pressed="false" data-v="vintage">Vintage</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="sneakers">Sneakers</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="collection">Collection</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="bijoux">Bijoux</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="mode">Mode</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="autre">Autre</button>
+          </div>
+          <button type="button" class="btn rouge next">Valider</button>
+        </div>
+
+        <div class="step" data-step="6" data-type="texte" data-champ="idee" hidden>
+          <h2>Une idée pour améliorer Block&amp;Pay ?</h2>
+          <p class="hint">Tout nous intéresse, même une petite remarque.</p>
+          <textarea class="txt" id="q-idee" maxlength="500" rows="3" placeholder="Votre idée (facultatif)"></textarea>
+          <button type="button" class="btn rouge next">Valider</button>
+        </div>
+
+        <div class="step" data-step="7" data-type="email" hidden>
+          <h2>Être prévenu de la première vraie vente</h2>
+          <p class="hint">Vous recevez un e-mail avant la première vente. Rien d'autre.</p>
+          <input type="email" id="q-email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" maxlength="200" aria-label="Votre e-mail" style="margin-top:14px">
+          <label class="consent-box"><input type="checkbox" id="q-consent"><span>J'accepte que Block&amp;Pay utilise mon e-mail uniquement pour me prévenir de ses ventes. Désinscription sur simple demande. <button type="button" class="linklike" onclick="openDlg('dlg-privacy')">En savoir plus</button></span></label>
+          <input type="text" class="hp" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="msg" id="q-msg" role="status"></p>
+          <button type="submit" class="btn rouge" id="q-send">Me prévenir</button>
+        </div>
       </form>
 
-      <!-- Après le questionnaire (ou s'il a déjà été rempli) -->
+      <!-- Après le questionnaire -->
       <div class="thanks" id="after" hidden>
-        <h2 id="after-title">Merci pour votre avis !</h2>
-        <p id="after-text">Il nous aide à préparer la première vraie vente.</p>
+        <h2 id="after-title">Merci !</h2>
+        <p id="after-text">Vos réponses nous aident à préparer la première vraie vente.</p>
       </div>
 
       <div id="share-block" hidden>
-        <div class="share-preview" id="share-text"></div>
+        <div class="share-box">
+          <h2>Défiez vos amis</h2>
+          <p>Envoyez-leur le jeu : à eux de choisir quand bloquer.</p>
+        </div>
+        <div class="share-preview" id="share-text" hidden></div>
         <div class="btns" style="margin-top:10px">
           <button class="btn rouge" id="btn-share">Partager mon résultat</button>
         </div>
@@ -373,13 +399,13 @@
     // Un article par thème du menu déroulant. Au vrai rythme (0,25 €/s), 30 € de baisse = 2 min au plus.
     var ARTICLES = [
       { id: 'veste-jean', theme: 'Vintage', nom: "Veste en jean Levi's 501 · Années 90", cat: 'Vintage', img: '/images/veste-jean.webp',
-        depart: 49, mini: 25, partage: 'une veste en jean' },
-      { id: 'nike-dunk', theme: 'Sneakers', nom: 'Nike Dunk Low · Panda', cat: 'Sneakers', img: '/images/nike-dunk.jpg',
-        depart: 99, mini: 69, partage: 'une paire de Nike Dunk' },
-      { id: 'figurine-link', theme: 'Collection', nom: 'Figurine Link · Legend of Zelda', cat: 'Collection', img: '/images/figurine-link.jpg',
-        depart: 59, mini: 35, partage: 'une figurine Link' },
-      { id: 'bague', theme: 'Bijoux', nom: 'Bague chevalière · Argent massif', cat: 'Bijoux', img: '/images/bague.jpg',
-        depart: 45, mini: 22, partage: 'une bague en argent' }
+        depart: 49, mini: 25, partage: 'une veste en jean', ce: 'cette veste en jean' },
+      { id: 'jordan-1', theme: 'Sneakers', nom: 'Air Jordan 1 Mid · Chicago', cat: 'Sneakers', img: '/jeu/photos/jordan1.jpg',
+        depart: 119, mini: 89, partage: 'une paire de Jordan 1', ce: 'ces Jordan 1' },
+      { id: 'coffret-pokemon', theme: 'Collection', nom: "Coffret Pokémon · Dresseur d'élite", cat: 'Collection', img: '/jeu/photos/coffret-pokemon.jpg',
+        depart: 65, mini: 39, partage: 'un coffret Pokémon', ce: 'ce coffret Pokémon' },
+      { id: 'chaine-doree', theme: 'Bijoux', nom: 'Chaîne dorée · Plaqué or 18 carats', cat: 'Bijoux', img: '/jeu/photos/chaine-doree.jpg',
+        depart: 45, mini: 22, partage: 'une chaîne dorée', ce: 'cette chaîne dorée' }
     ];
     var PAS = 0.05, INTERVALLE = 200; // vrai rythme du site
     var SITE = 'blockandpay.fr/jeu';
@@ -421,7 +447,6 @@
     function euros(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
     function eurosCourt(v) { return (Math.round(v * 100) % 100 === 0 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')) + ' €'; }
     function show(id) { ['s-choose', 's-play', 's-result'].forEach(function (s) { $(s).hidden = s !== id; }); document.body.classList.toggle('playing', id === 's-play'); window.scrollTo(0, 0); }
-    var avisDonne = false; try { avisDonne = localStorage.getItem('bp_jeu_avis') === '1'; } catch (e) {}
 
     // ---------- Écran 1 : cartes de choix ----------
     var sel = $('theme'), choisi = ARTICLES[0];
@@ -501,7 +526,7 @@
 
     // ---------- Écran 3 : résultat ----------
     function texteDePartage() {
-      return "J'ai remporté " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + ", au prix qui me convenait 😎 Et toi, tu attends ou tu bloques ? " + SITE;
+      return "Sur le jeu Block&Pay, j'ai eu " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + " 😎 Le prix baisse en direct : tu attends ou tu bloques ? " + SITE;
     }
     function showResult() {
       var a = partie.a, win = partie.gagnant === 'joueur';
@@ -515,51 +540,132 @@
         $('r-lose-sub').textContent = 'Il a bloqué cet article à ' + euros(partie.prix) + '.';
       }
       $('share-msg').textContent = '';
-      $('quiz').hidden = !(win && !avisDonne);
-      $('btn-opinion').hidden = win || avisDonne;
+      quizPreparer();
+      // Gagné : questionnaire complet la 1re fois (ou reprise là où il s'était arrêté), puis une seule question rapide.
+      // Perdu : bouton « Donner mon avis » tant que le questionnaire complet n'a pas été fait.
+      $('quiz').hidden = !win;
+      $('btn-opinion').hidden = win || quizFini();
       $('after').hidden = true;
-      $('share-block').hidden = !(win && avisDonne);
+      $('share-block').hidden = !win; // le partage est toujours proposé quand on gagne, même sans répondre
       $('btn-replay').textContent = win ? 'Rejouer' : 'Retenter ma chance';
-      $('q-msg').textContent = ''; $('q-msg').className = 'msg';
       show('s-result');
     }
-    $('btn-opinion').addEventListener('click', function () { $('quiz').hidden = false; this.hidden = true; $('quiz').scrollIntoView({ behavior: 'smooth' }); });
+    $('btn-opinion').addEventListener('click', function () { $('quiz').hidden = false; this.hidden = true; $('quiz').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('btn-replay').addEventListener('click', function () { partie = null; show('s-choose'); });
 
-    // ---------- Questionnaire ----------
-    function valeurs(name) { return Array.prototype.map.call(document.querySelectorAll('#quiz input[name="' + name + '"]:checked'), function (i) { return i.value; }); }
+    // ---------- Questionnaire : une question par écran ----------
+    // Chaque réponse est enregistrée tout de suite dans jeu/reponses (même si le joueur s'arrête en route).
+    // Sur l'appareil, on retient où il en est (bp_jeu_q) : quand il rejoue, on ne repose pas les mêmes questions.
+    var NB_Q = 6, ETAPE_EMAIL = 7;
+    var suite = [], idx = 0, rep = null, repChain = null, rapide = false;
+    function lireProgres() { try { if (localStorage.getItem('bp_jeu_avis') === '1') return 99; return parseInt(localStorage.getItem('bp_jeu_q') || '0', 10) || 0; } catch (e) { return 0; } }
+    function ecrireProgres(n) { try { if (n > lireProgres()) localStorage.setItem('bp_jeu_q', String(n)); } catch (e) {} }
+    function quizFini() { return lireProgres() >= ETAPE_EMAIL; }
+    function etapeEl(n) { return document.querySelector('#quiz .step[data-step="' + n + '"]'); }
+    function choisis(el) { return Array.prototype.map.call(el.querySelectorAll('.chip[aria-pressed="true"]'), function (c) { return c.dataset.v; }); }
+    function quizPreparer() {
+      rep = null; repChain = null;
+      $('quiz').reset();
+      document.querySelectorAll('#quiz .chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      $('q-autre').hidden = true; $('q-msg').textContent = ''; $('q-msg').className = 'msg'; $('q-send').disabled = false;
+      if (partie) {
+        $('q-achat').textContent = 'À ce prix (' + euros(partie.prix) + '), vous l’auriez acheté pour de vrai ?';
+        $('q-prix-titre').textContent = 'Selon vous, quel est le bon prix pour ' + partie.a.ce + ' ?';
+        $('q-prix-aide').textContent = 'Pour info : départ ' + eurosCourt(partie.a.depart) + ', minimum ' + eurosCourt(partie.a.mini) + '.';
+      }
+      var fait = lireProgres();
+      rapide = fait >= ETAPE_EMAIL;
+      if (rapide) suite = [2]; // déjà répondu : une seule question, liée à cette partie
+      else { suite = []; for (var n = fait + 1; n <= ETAPE_EMAIL; n++) suite.push(n); }
+      idx = 0; montrer();
+    }
+    function montrer() {
+      var n = suite[idx];
+      document.querySelectorAll('#quiz .step').forEach(function (e) { e.hidden = +e.dataset.step !== n; });
+      $('q-count').textContent = rapide ? 'Question rapide' : (n <= NB_Q ? 'Question ' + n + ' / ' + NB_Q : 'Dernière étape');
+      $('q-skip').textContent = n === ETAPE_EMAIL ? 'Non merci' : 'Passer';
+    }
+    function enregistrer(champs) { // crée la réponse au premier clic, puis la complète
+      if (!db) return;
+      if (!rep) {
+        rep = db.ref('jeu/reponses').push();
+        var base = { partie: partie && partie.ref ? partie.ref.key : '', gagnant: partie ? partie.gagnant : '', article: partie ? partie.a.id : '',
+          prixAffiche: partie ? partie.prix : 0, appareil: appareil, rapide: rapide, ts: TS(), test: !ENLIGNE };
+        Object.keys(champs).forEach(function (k) { base[k] = champs[k]; });
+        repChain = save(rep, base);
+      } else {
+        repChain = (repChain || Promise.resolve()).then(function () { return save(rep, champs, true); });
+      }
+      repChain = repChain.catch(function () {});
+    }
+    function suivant() {
+      var n = suite[idx];
+      if (!rapide) ecrireProgres(n);
+      idx++;
+      if (idx < suite.length) { montrer(); $('quiz').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      else terminer(false);
+    }
+    function terminer(email) {
+      if (rep) enregistrer({ fin: true, emailLaisse: !!email });
+      if (!rapide) ecrireProgres(ETAPE_EMAIL);
+      try { if (email) localStorage.setItem('bp_waitlist', '1'); } catch (e) {}
+      $('quiz').hidden = true;
+      $('after').hidden = false;
+      $('after-text').textContent = email ? 'C’est noté : vous serez prévenu de la première vraie vente.'
+        : (rapide ? 'C’est noté.' : 'Vos réponses nous aident à préparer la première vraie vente.');
+    }
+    // Choix unique : un clic suffit
+    document.querySelectorAll('#quiz .opt-b').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var champ = b.closest('.step').dataset.champ, o = {};
+        o[champ] = champ === 'note' ? Number(b.dataset.v) : b.dataset.v;
+        enregistrer(o); suivant();
+      });
+    });
+    // Choix multiples
+    document.querySelectorAll('#quiz .chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var on = c.getAttribute('aria-pressed') !== 'true';
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (c.closest('.step').dataset.champ === 'gene' && c.dataset.v === 'autre') { $('q-autre').hidden = !on; if (on) $('q-autre').focus(); }
+      });
+    });
+    // Bouton Valider
+    document.querySelectorAll('#quiz .next').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var step = b.closest('.step'), champ = step.dataset.champ, type = step.dataset.type, o = {};
+        if (type === 'prix') {
+          var v = parseFloat(String($('q-prix').value).replace(',', '.'));
+          if (!isNaN(v) && v >= 0 && v < 10000) { o[champ] = Math.round(v * 100) / 100; enregistrer(o); }
+        } else if (type === 'plusieurs') {
+          var c = choisis(step);
+          if (c.length) { o[champ] = c; if (champ === 'gene' && c.indexOf('autre') >= 0) o.geneAutre = $('q-autre').value.trim().slice(0, 200); enregistrer(o); }
+        } else if (type === 'texte') {
+          var t = $('q-idee').value.trim().slice(0, 500);
+          if (t) { o[champ] = t; enregistrer(o); }
+        }
+        suivant();
+      });
+    });
+    $('q-prix').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); etapeEl(3).querySelector('.next').click(); } });
+    $('q-skip').addEventListener('click', function () { suivant(); });
+    $('q-consent').addEventListener('change', function () { $('q-msg').textContent = ''; });
+    // Dernière étape : e-mail (facultatif)
     $('quiz').addEventListener('submit', function (ev) {
       ev.preventDefault();
+      if (suite[idx] !== ETAPE_EMAIL) return;
       var msg = $('q-msg');
       if ($('q-hp').value) return;
-      var note = valeurs('note')[0];
-      if (!note) { msg.className = 'msg err'; msg.textContent = 'Merci de donner une note de 1 à 5 (question 1).'; return; }
       var email = $('q-email').value.trim().toLowerCase(), consent = $('q-consent').checked;
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Cette adresse e-mail ne semble pas valide.'; return; }
-      if (email && !consent) { msg.className = 'msg err'; msg.textContent = 'Cochez la case pour qu’on puisse vous prévenir, ou laissez l’e-mail vide.'; return; }
+      if (!email) { msg.className = 'msg err'; msg.textContent = 'Entrez votre e-mail, ou touchez « Non merci ».'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Cette adresse e-mail ne semble pas valide.'; return; }
+      if (!consent) { msg.className = 'msg err'; msg.textContent = 'Cochez la case pour qu’on puisse vous prévenir.'; return; }
       if (!db) { msg.className = 'msg err'; msg.textContent = 'Envoi momentanément indisponible. Écrivez-nous à contact@blockandpay.fr.'; return; }
       var btn = $('q-send'); btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi…';
-      var rep = {
-        note: Number(note), acheterait: valeurs('acheterait')[0] || '', gene: valeurs('gene'),
-        geneTexte: $('q-gene-txt').value.trim().slice(0, 500), categories: valeurs('cat'),
-        emailLaisse: !!(email && consent), partie: partie && partie.ref ? partie.ref.key : '',
-        gagnant: partie ? partie.gagnant : '', article: partie ? partie.a.id : '',
-        appareil: appareil, ts: TS(), test: !ENLIGNE
-      };
-      var jobs = [save(db.ref('jeu/reponses').push(), rep)];
-      // E-mail : mêmes champs que la liste d'attente de l'accueil et de /go
-      if (email && consent) jobs.push(save(db.ref('waitlist').push(), { email: email, role: 'acheteur', ts: TS(), consent: true }));
-      Promise.all(jobs).then(function () {
-        avisDonne = true; try { localStorage.setItem('bp_jeu_avis', '1'); if (email) localStorage.setItem('bp_waitlist', '1'); } catch (e) {}
-        $('quiz').hidden = true; $('quiz').reset(); btn.disabled = false;
-        $('after').hidden = false;
-        $('after-text').textContent = email ? 'C’est noté : vous serez prévenu de la première vraie vente.' : 'Il nous aide à préparer la première vraie vente.';
-        if (partie && partie.gagnant === 'joueur') $('share-block').hidden = false;
-        $('after').scrollIntoView({ behavior: 'smooth' });
-      }).catch(function () {
-        msg.className = 'msg err'; msg.textContent = 'Oups, l’envoi n’a pas fonctionné. Réessayez ou écrivez à contact@blockandpay.fr.';
-        btn.disabled = false;
-      });
+      // Mêmes champs que la liste d'attente de l'accueil et de /go
+      save(db.ref('waitlist').push(), { email: email, role: 'acheteur', ts: TS(), consent: true })
+        .then(function () { if (!rep) enregistrer({}); terminer(true); })
+        .catch(function () { msg.className = 'msg err'; msg.textContent = 'Oups, l’envoi n’a pas fonctionné. Réessayez ou écrivez à contact@blockandpay.fr.'; btn.disabled = false; });
     });
 
     // ---------- Partage ----------
@@ -570,8 +676,8 @@
         navigator.share({ text: texte }).then(function () { note('partage'); }).catch(function () {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(texte).then(function () { m.textContent = 'Texte copié ! Collez-le où vous voulez.'; note('copie'); },
-          function () { m.textContent = 'Copiez le texte ci-dessus pour le partager.'; });
-      } else { m.textContent = 'Copiez le texte ci-dessus pour le partager.'; }
+          function () { $('share-text').hidden = false; m.textContent = 'Copiez le texte ci-dessus pour le partager.'; });
+      } else { $('share-text').hidden = false; m.textContent = 'Copiez le texte ci-dessus pour le partager.'; }
     });
 
     window.openDlg = function (id) { var d = $(id); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
