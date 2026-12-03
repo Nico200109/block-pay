@@ -145,6 +145,9 @@
     .step h2 { font-size: clamp(20px, 5.6vw, 24px); line-height: 1.08; }
     .hint { font: 400 13px var(--font-m); color: var(--gris-f); margin-top: 6px; }
     .big-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+    .big-opts.cinq { grid-template-columns: repeat(5, 1fr); }
+    .big-opts.cinq .opt-b { font: 700 22px var(--font-m); padding: 14px 0; }
+    .quiz textarea.txt { resize: vertical; min-height: 84px; margin-top: 12px; }
     .opt-b { font: 400 16px var(--font-t); text-transform: uppercase; padding: 18px 4px; border: 2px solid var(--noir); background: transparent; color: var(--noir); cursor: pointer; }
     .opt-b:focus-visible, .chip:focus-visible { outline: 3px solid var(--rouge); outline-offset: 1px; }
     .euro { display: flex; align-items: center; gap: 8px; margin: 14px 0 12px; }
@@ -258,12 +261,21 @@
         <p class="sub">Sur Block&amp;Pay, c'est pareil : le premier qui clique l'emporte.</p>
       </div>
 
-      <!-- Questionnaire : 3 questions, une par écran, puis l'e-mail (facultatif) -->
+      <!-- Questionnaire : une question par écran, « Passer » partout, puis l'e-mail (facultatif).
+           Il n'est posé en entier qu'une fois par appareil ; ensuite, une seule question rapide par partie gagnée. -->
       <form class="quiz" id="quiz" novalidate hidden>
-        <div class="qhead"><span id="q-count">Question 1 / 3</span><button type="button" class="skip" id="q-skip">Passer</button></div>
+        <div class="qhead"><span id="q-count"></span><button type="button" class="skip" id="q-skip">Passer</button></div>
 
-        <div class="step" data-step="1">
-          <h2 id="q1-title">À ce prix, vous l'auriez acheté pour de vrai ?</h2>
+        <div class="step" data-step="1" data-type="un" data-champ="note" hidden>
+          <h2>Le jeu vous a plu ?</h2>
+          <p class="hint">De 1 (pas du tout) à 5 (j'ai adoré).</p>
+          <div class="big-opts cinq">
+            <button type="button" class="opt-b" data-v="1">1</button><button type="button" class="opt-b" data-v="2">2</button><button type="button" class="opt-b" data-v="3">3</button><button type="button" class="opt-b" data-v="4">4</button><button type="button" class="opt-b" data-v="5">5</button>
+          </div>
+        </div>
+
+        <div class="step" data-step="2" data-type="un" data-champ="acheterait" hidden>
+          <h2 id="q-achat">À ce prix, vous l'auriez acheté pour de vrai ?</h2>
           <div class="big-opts">
             <button type="button" class="opt-b" data-v="oui">Oui</button>
             <button type="button" class="opt-b" data-v="peut-etre">Peut-être</button>
@@ -271,20 +283,21 @@
           </div>
         </div>
 
-        <div class="step" data-step="2" hidden>
-          <h2 id="q2-title">Selon vous, quel est le bon prix pour cet article ?</h2>
-          <p class="hint" id="q2-hint"></p>
+        <div class="step" data-step="3" data-type="prix" data-champ="prixIdeal" hidden>
+          <h2 id="q-prix-titre">Selon vous, quel est le bon prix pour cet article ?</h2>
+          <p class="hint" id="q-prix-aide"></p>
           <div class="euro"><input type="number" id="q-prix" inputmode="decimal" min="0" max="9999" step="0.5" placeholder="ex. 30" aria-label="Prix en euros"><span>€</span></div>
           <button type="button" class="btn rouge next">Valider</button>
         </div>
 
-        <div class="step" data-step="3" hidden>
+        <div class="step" data-step="4" data-type="plusieurs" data-champ="gene" hidden>
           <h2>Qu'est-ce qui vous a gêné ?</h2>
           <p class="hint">Plusieurs choix possibles.</p>
-          <div class="chips" id="q-gene">
+          <div class="chips">
             <button type="button" class="chip" aria-pressed="false" data-v="trop-rapide">Trop rapide</button>
             <button type="button" class="chip" aria-pressed="false" data-v="trop-lent">Trop lent</button>
             <button type="button" class="chip" aria-pressed="false" data-v="peur-robot">Peur que le robot gagne</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="pas-clair">Pas clair</button>
             <button type="button" class="chip" aria-pressed="false" data-v="pas-confiance">Je ne fais pas confiance</button>
             <button type="button" class="chip" aria-pressed="false" data-v="rien">Rien</button>
             <button type="button" class="chip" aria-pressed="false" data-v="autre">Autre</button>
@@ -293,18 +306,31 @@
           <button type="button" class="btn rouge next">Valider</button>
         </div>
 
-        <div class="step" data-step="4" hidden>
-          <h2>Être prévenu de la première vraie vente</h2>
-          <p class="hint">Vous recevez un e-mail avant la première vente. Rien d'autre.</p>
-          <p class="lab">Les articles qui vous intéressent <small>(facultatif)</small></p>
-          <div class="chips" id="q-cat">
+        <div class="step" data-step="5" data-type="plusieurs" data-champ="categories" hidden>
+          <h2>Quels articles aimeriez-vous trouver ?</h2>
+          <p class="hint">Plusieurs choix possibles.</p>
+          <div class="chips">
             <button type="button" class="chip" aria-pressed="false" data-v="vintage">Vintage</button>
             <button type="button" class="chip" aria-pressed="false" data-v="sneakers">Sneakers</button>
             <button type="button" class="chip" aria-pressed="false" data-v="collection">Collection</button>
             <button type="button" class="chip" aria-pressed="false" data-v="bijoux">Bijoux</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="mode">Mode</button>
             <button type="button" class="chip" aria-pressed="false" data-v="autre">Autre</button>
           </div>
-          <input type="email" id="q-email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" maxlength="200" aria-label="Votre e-mail">
+          <button type="button" class="btn rouge next">Valider</button>
+        </div>
+
+        <div class="step" data-step="6" data-type="texte" data-champ="idee" hidden>
+          <h2>Une idée pour améliorer Block&amp;Pay ?</h2>
+          <p class="hint">Tout nous intéresse, même une petite remarque.</p>
+          <textarea class="txt" id="q-idee" maxlength="500" rows="3" placeholder="Votre idée (facultatif)"></textarea>
+          <button type="button" class="btn rouge next">Valider</button>
+        </div>
+
+        <div class="step" data-step="7" data-type="email" hidden>
+          <h2>Être prévenu de la première vraie vente</h2>
+          <p class="hint">Vous recevez un e-mail avant la première vente. Rien d'autre.</p>
+          <input type="email" id="q-email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" maxlength="200" aria-label="Votre e-mail" style="margin-top:14px">
           <label class="consent-box"><input type="checkbox" id="q-consent"><span>J'accepte que Block&amp;Pay utilise mon e-mail uniquement pour me prévenir de ses ventes. Désinscription sur simple demande. <button type="button" class="linklike" onclick="openDlg('dlg-privacy')">En savoir plus</button></span></label>
           <input type="text" class="hp" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="msg" id="q-msg" role="status"></p>
@@ -421,7 +447,6 @@
     function euros(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
     function eurosCourt(v) { return (Math.round(v * 100) % 100 === 0 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')) + ' €'; }
     function show(id) { ['s-choose', 's-play', 's-result'].forEach(function (s) { $(s).hidden = s !== id; }); document.body.classList.toggle('playing', id === 's-play'); window.scrollTo(0, 0); }
-    var avisDonne = false; try { avisDonne = localStorage.getItem('bp_jeu_avis') === '1'; } catch (e) {}
 
     // ---------- Écran 1 : cartes de choix ----------
     var sel = $('theme'), choisi = ARTICLES[0];
@@ -515,9 +540,11 @@
         $('r-lose-sub').textContent = 'Il a bloqué cet article à ' + euros(partie.prix) + '.';
       }
       $('share-msg').textContent = '';
-      quizReset();
-      $('quiz').hidden = !(win && !avisDonne);
-      $('btn-opinion').hidden = win || avisDonne;
+      quizPreparer();
+      // Gagné : questionnaire complet la 1re fois (ou reprise là où il s'était arrêté), puis une seule question rapide.
+      // Perdu : bouton « Donner mon avis » tant que le questionnaire complet n'a pas été fait.
+      $('quiz').hidden = !win;
+      $('btn-opinion').hidden = win || quizFini();
       $('after').hidden = true;
       $('share-block').hidden = !win; // le partage est toujours proposé quand on gagne, même sans répondre
       $('btn-replay').textContent = win ? 'Rejouer' : 'Retenter ma chance';
@@ -528,33 +555,42 @@
 
     // ---------- Questionnaire : une question par écran ----------
     // Chaque réponse est enregistrée tout de suite dans jeu/reponses (même si le joueur s'arrête en route).
-    var etape = 1, rep = null, repChain = null;
-    function etapes() { return document.querySelectorAll('#quiz .step'); }
-    function choisis(id) { return Array.prototype.map.call(document.querySelectorAll('#' + id + ' .chip[aria-pressed="true"]'), function (c) { return c.dataset.v; }); }
-    function quizReset() {
-      etape = 1; rep = null; repChain = null;
+    // Sur l'appareil, on retient où il en est (bp_jeu_q) : quand il rejoue, on ne repose pas les mêmes questions.
+    var NB_Q = 6, ETAPE_EMAIL = 7;
+    var suite = [], idx = 0, rep = null, repChain = null, rapide = false;
+    function lireProgres() { try { if (localStorage.getItem('bp_jeu_avis') === '1') return 99; return parseInt(localStorage.getItem('bp_jeu_q') || '0', 10) || 0; } catch (e) { return 0; } }
+    function ecrireProgres(n) { try { if (n > lireProgres()) localStorage.setItem('bp_jeu_q', String(n)); } catch (e) {} }
+    function quizFini() { return lireProgres() >= ETAPE_EMAIL; }
+    function etapeEl(n) { return document.querySelector('#quiz .step[data-step="' + n + '"]'); }
+    function choisis(el) { return Array.prototype.map.call(el.querySelectorAll('.chip[aria-pressed="true"]'), function (c) { return c.dataset.v; }); }
+    function quizPreparer() {
+      rep = null; repChain = null;
       $('quiz').reset();
       document.querySelectorAll('#quiz .chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
       $('q-autre').hidden = true; $('q-msg').textContent = ''; $('q-msg').className = 'msg'; $('q-send').disabled = false;
       if (partie) {
-        $('q1-title').textContent = 'À ce prix (' + euros(partie.prix) + '), vous l’auriez acheté pour de vrai ?';
-        $('q2-title').textContent = 'Selon vous, quel est le bon prix pour ' + partie.a.ce + ' ?';
-        $('q2-hint').textContent = 'Pour info : départ ' + eurosCourt(partie.a.depart) + ', minimum ' + eurosCourt(partie.a.mini) + '.';
+        $('q-achat').textContent = 'À ce prix (' + euros(partie.prix) + '), vous l’auriez acheté pour de vrai ?';
+        $('q-prix-titre').textContent = 'Selon vous, quel est le bon prix pour ' + partie.a.ce + ' ?';
+        $('q-prix-aide').textContent = 'Pour info : départ ' + eurosCourt(partie.a.depart) + ', minimum ' + eurosCourt(partie.a.mini) + '.';
       }
-      montrer(1);
+      var fait = lireProgres();
+      rapide = fait >= ETAPE_EMAIL;
+      if (rapide) suite = [2]; // déjà répondu : une seule question, liée à cette partie
+      else { suite = []; for (var n = fait + 1; n <= ETAPE_EMAIL; n++) suite.push(n); }
+      idx = 0; montrer();
     }
-    function montrer(n) {
-      etape = n;
-      etapes().forEach(function (e) { e.hidden = +e.dataset.step !== n; });
-      $('q-count').textContent = n <= 3 ? 'Question ' + n + ' / 3' : 'Dernière étape';
-      $('q-skip').textContent = n <= 3 ? 'Passer' : 'Non merci';
+    function montrer() {
+      var n = suite[idx];
+      document.querySelectorAll('#quiz .step').forEach(function (e) { e.hidden = +e.dataset.step !== n; });
+      $('q-count').textContent = rapide ? 'Question rapide' : (n <= NB_Q ? 'Question ' + n + ' / ' + NB_Q : 'Dernière étape');
+      $('q-skip').textContent = n === ETAPE_EMAIL ? 'Non merci' : 'Passer';
     }
     function enregistrer(champs) { // crée la réponse au premier clic, puis la complète
       if (!db) return;
       if (!rep) {
         rep = db.ref('jeu/reponses').push();
         var base = { partie: partie && partie.ref ? partie.ref.key : '', gagnant: partie ? partie.gagnant : '', article: partie ? partie.a.id : '',
-          prixAffiche: partie ? partie.prix : 0, appareil: appareil, ts: TS(), test: !ENLIGNE };
+          prixAffiche: partie ? partie.prix : 0, appareil: appareil, rapide: rapide, ts: TS(), test: !ENLIGNE };
         Object.keys(champs).forEach(function (k) { base[k] = champs[k]; });
         repChain = save(rep, base);
       } else {
@@ -562,51 +598,64 @@
       }
       repChain = repChain.catch(function () {});
     }
-    function suivant() { if (etape < 4) montrer(etape + 1); else terminer(false); }
+    function suivant() {
+      var n = suite[idx];
+      if (!rapide) ecrireProgres(n);
+      idx++;
+      if (idx < suite.length) { montrer(); $('quiz').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      else terminer(false);
+    }
     function terminer(email) {
-      enregistrer({ fin: true, emailLaisse: !!email });
-      avisDonne = true; try { localStorage.setItem('bp_jeu_avis', '1'); if (email) localStorage.setItem('bp_waitlist', '1'); } catch (e) {}
+      if (rep) enregistrer({ fin: true, emailLaisse: !!email });
+      if (!rapide) ecrireProgres(ETAPE_EMAIL);
+      try { if (email) localStorage.setItem('bp_waitlist', '1'); } catch (e) {}
       $('quiz').hidden = true;
       $('after').hidden = false;
-      $('after-text').textContent = email ? 'C’est noté : vous serez prévenu de la première vraie vente.' : 'Vos réponses nous aident à préparer la première vraie vente.';
-      $('after').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('after-text').textContent = email ? 'C’est noté : vous serez prévenu de la première vraie vente.'
+        : (rapide ? 'C’est noté.' : 'Vos réponses nous aident à préparer la première vraie vente.');
     }
-    // Q1 : un clic suffit
+    // Choix unique : un clic suffit
     document.querySelectorAll('#quiz .opt-b').forEach(function (b) {
-      b.addEventListener('click', function () { enregistrer({ acheterait: b.dataset.v }); suivant(); });
+      b.addEventListener('click', function () {
+        var champ = b.closest('.step').dataset.champ, o = {};
+        o[champ] = champ === 'note' ? Number(b.dataset.v) : b.dataset.v;
+        enregistrer(o); suivant();
+      });
     });
     // Choix multiples
     document.querySelectorAll('#quiz .chip').forEach(function (c) {
       c.addEventListener('click', function () {
         var on = c.getAttribute('aria-pressed') !== 'true';
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (c.closest('#q-gene') && c.dataset.v === 'autre') { $('q-autre').hidden = !on; if (on) $('q-autre').focus(); }
+        if (c.closest('.step').dataset.champ === 'gene' && c.dataset.v === 'autre') { $('q-autre').hidden = !on; if (on) $('q-autre').focus(); }
       });
     });
-    // Q2 et Q3 : bouton Valider
+    // Bouton Valider
     document.querySelectorAll('#quiz .next').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (etape === 2) {
+        var step = b.closest('.step'), champ = step.dataset.champ, type = step.dataset.type, o = {};
+        if (type === 'prix') {
           var v = parseFloat(String($('q-prix').value).replace(',', '.'));
-          if (!isNaN(v) && v >= 0 && v < 10000) enregistrer({ prixIdeal: Math.round(v * 100) / 100 });
-        }
-        if (etape === 3) {
-          var g = choisis('q-gene');
-          if (g.length) enregistrer({ gene: g, geneAutre: g.indexOf('autre') >= 0 ? $('q-autre').value.trim().slice(0, 200) : '' });
+          if (!isNaN(v) && v >= 0 && v < 10000) { o[champ] = Math.round(v * 100) / 100; enregistrer(o); }
+        } else if (type === 'plusieurs') {
+          var c = choisis(step);
+          if (c.length) { o[champ] = c; if (champ === 'gene' && c.indexOf('autre') >= 0) o.geneAutre = $('q-autre').value.trim().slice(0, 200); enregistrer(o); }
+        } else if (type === 'texte') {
+          var t = $('q-idee').value.trim().slice(0, 500);
+          if (t) { o[champ] = t; enregistrer(o); }
         }
         suivant();
       });
     });
+    $('q-prix').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); etapeEl(3).querySelector('.next').click(); } });
+    $('q-skip').addEventListener('click', function () { suivant(); });
     $('q-consent').addEventListener('change', function () { $('q-msg').textContent = ''; });
-    $('q-prix').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); document.querySelector('[data-step="2"] .next').click(); } });
-    $('q-skip').addEventListener('click', function () { if (etape < 4) montrer(etape + 1); else { var c = choisis('q-cat'); if (c.length) enregistrer({ categories: c }); terminer(false); } });
-    // Étape 4 : e-mail (facultatif) + catégories
+    // Dernière étape : e-mail (facultatif)
     $('quiz').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (etape !== 4) return;
+      if (suite[idx] !== ETAPE_EMAIL) return;
       var msg = $('q-msg');
       if ($('q-hp').value) return;
-      var cats = choisis('q-cat'); if (cats.length) enregistrer({ categories: cats });
       var email = $('q-email').value.trim().toLowerCase(), consent = $('q-consent').checked;
       if (!email) { msg.className = 'msg err'; msg.textContent = 'Entrez votre e-mail, ou touchez « Non merci ».'; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Cette adresse e-mail ne semble pas valide.'; return; }
@@ -615,7 +664,7 @@
       var btn = $('q-send'); btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi…';
       // Mêmes champs que la liste d'attente de l'accueil et de /go
       save(db.ref('waitlist').push(), { email: email, role: 'acheteur', ts: TS(), consent: true })
-        .then(function () { terminer(true); })
+        .then(function () { if (!rep) enregistrer({}); terminer(true); })
         .catch(function () { msg.className = 'msg err'; msg.textContent = 'Oups, l’envoi n’a pas fonctionné. Réessayez ou écrivez à contact@blockandpay.fr.'; btn.disabled = false; });
     });
 
