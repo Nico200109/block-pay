@@ -165,6 +165,8 @@
     .hp { position: absolute; left: -9999px; }
     .thanks { margin-top: 20px; text-align: center; }
     .thanks p { font-size: .92rem; margin-top: 8px; }
+    .share-box { margin-top: 22px; text-align: center; }
+    .share-box p { font-size: .92rem; margin-top: 6px; }
     .share-preview { margin-top: 14px; background: var(--creme); color: var(--noir); padding: 12px 14px; font: 400 14px/1.45 var(--font-m); text-align: left; }
     .copied { font: 700 13px var(--font-m); color: #5fd08a; min-height: 1.2em; margin-top: 6px; text-align: center; }
 
@@ -270,7 +272,7 @@
         </div>
 
         <div class="step" data-step="2" hidden>
-          <h2>Vous auriez bloqué à combien ?</h2>
+          <h2 id="q2-title">Selon vous, quel est le bon prix pour cet article ?</h2>
           <p class="hint" id="q2-hint"></p>
           <div class="euro"><input type="number" id="q-prix" inputmode="decimal" min="0" max="9999" step="0.5" placeholder="ex. 30" aria-label="Prix en euros"><span>€</span></div>
           <button type="button" class="btn rouge next">Valider</button>
@@ -317,7 +319,11 @@
       </div>
 
       <div id="share-block" hidden>
-        <div class="share-preview" id="share-text"></div>
+        <div class="share-box">
+          <h2>Défiez vos amis</h2>
+          <p>Envoyez-leur le jeu : à eux de choisir quand bloquer.</p>
+        </div>
+        <div class="share-preview" id="share-text" hidden></div>
         <div class="btns" style="margin-top:10px">
           <button class="btn rouge" id="btn-share">Partager mon résultat</button>
         </div>
@@ -367,13 +373,13 @@
     // Un article par thème du menu déroulant. Au vrai rythme (0,25 €/s), 30 € de baisse = 2 min au plus.
     var ARTICLES = [
       { id: 'veste-jean', theme: 'Vintage', nom: "Veste en jean Levi's 501 · Années 90", cat: 'Vintage', img: '/images/veste-jean.webp',
-        depart: 49, mini: 25, partage: 'une veste en jean' },
+        depart: 49, mini: 25, partage: 'une veste en jean', ce: 'cette veste en jean' },
       { id: 'nike-dunk', theme: 'Sneakers', nom: 'Nike Dunk Low · Panda', cat: 'Sneakers', img: '/images/nike-dunk.jpg',
-        depart: 99, mini: 69, partage: 'une paire de Nike Dunk' },
+        depart: 99, mini: 69, partage: 'une paire de Nike Dunk', ce: 'ces Nike Dunk' },
       { id: 'figurine-link', theme: 'Collection', nom: 'Figurine Link · Legend of Zelda', cat: 'Collection', img: '/images/figurine-link.jpg',
-        depart: 59, mini: 35, partage: 'une figurine Link' },
+        depart: 59, mini: 35, partage: 'une figurine Link', ce: 'cette figurine Link' },
       { id: 'bague', theme: 'Bijoux', nom: 'Bague chevalière · Argent massif', cat: 'Bijoux', img: '/images/bague.jpg',
-        depart: 45, mini: 22, partage: 'une bague en argent' }
+        depart: 45, mini: 22, partage: 'une bague en argent', ce: 'cette bague en argent' }
     ];
     var PAS = 0.05, INTERVALLE = 200; // vrai rythme du site
     var SITE = 'blockandpay.fr/jeu';
@@ -495,7 +501,7 @@
 
     // ---------- Écran 3 : résultat ----------
     function texteDePartage() {
-      return "J'ai remporté " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + ", au prix qui me convenait 😎 Et toi, tu attends ou tu bloques ? " + SITE;
+      return "Sur le jeu Block&Pay, j'ai eu " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + " 😎 Le prix baisse en direct : tu attends ou tu bloques ? " + SITE;
     }
     function showResult() {
       var a = partie.a, win = partie.gagnant === 'joueur';
@@ -532,7 +538,8 @@
       $('q-autre').hidden = true; $('q-msg').textContent = ''; $('q-msg').className = 'msg'; $('q-send').disabled = false;
       if (partie) {
         $('q1-title').textContent = 'À ce prix (' + euros(partie.prix) + '), vous l’auriez acheté pour de vrai ?';
-        $('q2-hint').textContent = 'Le prix de départ était ' + eurosCourt(partie.a.depart) + ', le minimum ' + eurosCourt(partie.a.mini) + '.';
+        $('q2-title').textContent = 'Selon vous, quel est le bon prix pour ' + partie.a.ce + ' ?';
+        $('q2-hint').textContent = 'Pour info : départ ' + eurosCourt(partie.a.depart) + ', minimum ' + eurosCourt(partie.a.mini) + '.';
       }
       montrer(1);
     }
@@ -620,8 +627,8 @@
         navigator.share({ text: texte }).then(function () { note('partage'); }).catch(function () {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(texte).then(function () { m.textContent = 'Texte copié ! Collez-le où vous voulez.'; note('copie'); },
-          function () { m.textContent = 'Copiez le texte ci-dessus pour le partager.'; });
-      } else { m.textContent = 'Copiez le texte ci-dessus pour le partager.'; }
+          function () { $('share-text').hidden = false; m.textContent = 'Copiez le texte ci-dessus pour le partager.'; });
+      } else { $('share-text').hidden = false; m.textContent = 'Copiez le texte ci-dessus pour le partager.'; }
     });
 
     window.openDlg = function (id) { var d = $(id); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
