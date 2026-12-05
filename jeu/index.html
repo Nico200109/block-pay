@@ -601,8 +601,8 @@
       $('r-defi').hidden = !(d && d.prix);
       if (d && d.prix) {
         var qui = d.de || 'Votre ami';
-        $('r-defi').textContent = !win ? qui + ' avait bloqué à ' + euros(d.prix) + '.'
-          : (partie.prix < d.prix ? 'Moins cher que ' + qui + ' (' + euros(d.prix) + ') !' : qui + ' avait bloqué à ' + euros(d.prix) + '.');
+        $('r-defi').textContent = win ? qui + ' avait bloqué à ' + euros(d.prix) + '. Vous, à ' + euros(partie.prix) + '.'
+          : qui + ' avait bloqué à ' + euros(d.prix) + '.';
       }
       $('share-intro').textContent = 'Envoyez-leur votre prix : ils jouent le même article.';
       $('btn-carte').hidden = !win;
@@ -757,8 +757,8 @@
     }
     function texteDePartage() {
       var debut = partie.gagnant === 'joueur'
-        ? "J'ai remporté " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + ", au prix qui me convenait 😎 Tu fais mieux ?"
-        : 'Le robot m’a battu sur ' + partie.a.partage + ' 🤖 Tu fais mieux ?';
+        ? "J'ai remporté " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + ", au prix qui me convenait 😎 Et toi, tu bloques à combien ?"
+        : 'Le robot m’a battu sur ' + partie.a.partage + ' 🤖 Et toi, tu bloques à combien ?';
       return debut + ' ' + lienDefi();
     }
     function noterPartage(moyen) { if (partie && partie.ref) save(partie.ref, { partage: moyen }, true).catch(function () {}); }
@@ -776,7 +776,7 @@
     });
 
     // ---------- Carte story 1080 × 1920 ----------
-    function chargerImage(src) { return new Promise(function (ok, ko) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = ko; i.src = src; }); }
+    function chargerImage(src) { return new Promise(function (ok, ko) { var i = new Image(); i.crossOrigin = 'anonymous'; i.onload = function () { ok(i); }; i.onerror = ko; i.src = src; }); }
     function fabriquerCarte() {
       var polices = ['400 80px "Archivo Black"', '700 80px "Courier Prime"', '400 40px "Courier Prime"', '600 40px Inter'];
       return Promise.all(polices.map(function (f) { return document.fonts ? document.fonts.load(f).catch(function () {}) : null; }))
@@ -822,9 +822,9 @@
           x.restore();
           // Bas : appel + adresse + mention
           x.textAlign = 'center'; x.fillStyle = CREME;
-          x.font = '400 64px "Archivo Black", "Arial Black", sans-serif'; x.fillText('TU FAIS MIEUX ?', W / 2, 1650);
-          x.fillStyle = ROUGE; x.font = '700 58px "Courier Prime", "Courier New", monospace'; x.fillText('blockandpay.fr/jeu', W / 2, 1745);
-          x.fillStyle = '#9a9388'; x.font = '400 32px "Courier Prime", "Courier New", monospace'; x.fillText('Jeu · aucun achat réel', W / 2, 1830);
+          x.font = '400 60px "Archivo Black", "Arial Black", sans-serif'; x.fillText('ET TOI, TU BLOQUES', W / 2, 1615); x.fillText('À COMBIEN ?', W / 2, 1690);
+          x.fillStyle = ROUGE; x.font = '700 58px "Courier Prime", "Courier New", monospace'; x.fillText('blockandpay.fr/jeu', W / 2, 1785);
+          x.fillStyle = '#9a9388'; x.font = '400 32px "Courier Prime", "Courier New", monospace'; x.fillText('Jeu · aucun achat réel', W / 2, 1860);
           return new Promise(function (ok) { c.toBlob(ok, 'image/png'); });
         });
     }
