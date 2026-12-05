@@ -169,6 +169,28 @@
     .thanks { margin-top: 20px; text-align: center; }
     .thanks p { font-size: .92rem; margin-top: 8px; }
     .share-box { margin-top: 22px; text-align: center; }
+    .prenom-lab { display: block; font: 700 12px var(--font-m); letter-spacing: .06em; text-transform: uppercase; margin: 14px 0 6px; }
+    .prenom-lab small { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--gris); }
+    .prenom { width: 100%; padding: 13px 12px; font: 400 16px var(--font-m); border: 0; background: var(--creme); color: var(--noir); border-radius: 0; }
+    .prenom:focus { outline: 3px solid var(--rouge); outline-offset: -3px; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .duo .btn { padding-left: 6px; padding-right: 6px; }
+    .duo.solo { grid-template-columns: 1fr; }
+    .defi-banner { background: var(--rouge); color: #fff; padding: 12px 14px; margin: 4px 0 12px; text-align: center; }
+    .defi-banner .kicker { color: #fff; opacity: .85; font: 700 12px var(--font-m); letter-spacing: .08em; text-transform: uppercase; }
+    .defi-txt { font: 400 clamp(18px, 5.4vw, 22px)/1.15 var(--font-t); text-transform: uppercase; margin-top: 4px; }
+    .defi-res { text-align: center; font-weight: 700; }
+    .wl { background: var(--rouge); color: #fff; padding: 16px 14px; margin-top: 18px; }
+    .wl h2 { font-size: clamp(22px, 6vw, 26px); }
+    .wl-txt { font-size: .92rem; margin: 6px 0 12px; }
+    .wl input[type=email] { width: 100%; padding: 13px 12px; font: 400 16px var(--font-m); border: 0; background: var(--creme); color: var(--noir); border-radius: 0; margin-bottom: 10px; }
+    .wl input[type=email]:focus { outline: 3px solid var(--noir); outline-offset: -3px; }
+    .wl .consent-box { color: #fff; }
+    .wl .consent-box input { accent-color: var(--noir); }
+    .wl .btn { margin-top: 12px; background: var(--noir); color: var(--creme); }
+    .wl .msg { margin-top: 8px; font-weight: 700; }
+    .wl .msg:empty { display: none; }
+    .wl .msg.err { color: #fff; text-decoration: underline; }
     .share-box p { font-size: .92rem; margin-top: 6px; }
     .share-preview { margin-top: 14px; background: var(--creme); color: var(--noir); padding: 12px 14px; font: 400 14px/1.45 var(--font-m); text-align: left; }
     .copied { font: 700 13px var(--font-m); color: #5fd08a; min-height: 1.2em; margin-top: 6px; text-align: center; }
@@ -196,10 +218,11 @@
   <main>
     <!-- ========== ÉCRAN 1 : CHOIX DE L'ARTICLE ========== -->
     <section id="s-choose">
+      <div class="defi-banner" id="defi-banner" hidden><p class="kicker">Défi</p><p class="defi-txt" id="defi-txt"></p></div>
       <h1>Le prix baisse.<span>Vous décidez quand bloquer.</span></h1>
       <p class="notice"><b>C'est un jeu : aucun achat réel.</b> Articles d'exemple.</p>
       <ol class="rules">
-        <li data-n="1">Le prix baisse de <b>0,10 € toutes les 0,2 s</b> (2× plus vite que sur le vrai site).</li>
+        <li data-n="1">Le prix baisse de <b>0,50 € toutes les 0,2 s</b> (en accéléré : 10× plus vite que sur le vrai site).</li>
         <li data-n="2">Un <b>robot</b> 🤖 bloquera à un prix choisi en secret.</li>
         <li data-n="3">Bloquez <b>au prix qui vous convient</b>, avant lui.</li>
       </ol>
@@ -260,6 +283,20 @@
         <p class="sub" id="r-lose-sub"></p>
         <p class="sub">Sur Block&amp;Pay, c'est pareil : le premier qui clique l'emporte.</p>
       </div>
+      <p class="sub defi-res" id="r-defi" hidden></p>
+
+      <!-- Liste d'attente, juste sous le résultat (gagné ou perdu) -->
+      <form class="wl" id="wl" novalidate>
+        <h2>Jouez pour de vrai</h2>
+        <p class="wl-txt">Recevez un e-mail avant la première vraie vente Block&amp;Pay.</p>
+        <div id="wl-form">
+          <input type="email" id="wl-email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" maxlength="200" aria-label="Votre e-mail">
+          <label class="consent-box"><input type="checkbox" id="wl-consent"><span>J'accepte que Block&amp;Pay utilise mon e-mail uniquement pour me prévenir de ses ventes. Désinscription sur simple demande. <button type="button" class="linklike" onclick="openDlg('dlg-privacy')">En savoir plus</button></span></label>
+          <input type="text" class="hp" id="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn rouge" id="wl-btn">Me prévenir</button>
+        </div>
+        <p class="msg" id="wl-msg" role="status"></p>
+      </form>
 
       <!-- Questionnaire : une question par écran, « Passer » partout, puis l'e-mail (facultatif).
            Il n'est posé en entier qu'une fois par appareil ; ensuite, une seule question rapide par partie gagnée. -->
@@ -347,20 +384,22 @@
       <div id="share-block" hidden>
         <div class="share-box">
           <h2>Défiez vos amis</h2>
-          <p>Envoyez-leur le jeu : à eux de choisir quand bloquer.</p>
+          <p id="share-intro">Envoyez-leur votre prix : ils jouent le même article.</p>
         </div>
+        <label class="prenom-lab" for="defi-prenom">Votre prénom <small>(facultatif, affiché à votre ami)</small></label>
+        <input type="text" id="defi-prenom" class="prenom" maxlength="20" autocomplete="given-name" placeholder="ex. Nico">
         <div class="share-preview" id="share-text" hidden></div>
         <div class="btns" style="margin-top:10px">
-          <button class="btn rouge" id="btn-share">Partager mon résultat</button>
+          <button class="btn rouge" id="btn-share">Envoyer le défi</button>
+          <button class="btn creme" id="btn-carte">Télécharger ma carte (story)</button>
         </div>
         <p class="copied" id="share-msg" role="status"></p>
       </div>
 
-      <div class="btns">
+      <div class="btns" id="end-btns">
         <button class="btn creme" id="btn-opinion" hidden>Donner mon avis</button>
-        <button class="btn ligne" id="btn-replay">Rejouer</button>
+        <div class="duo"><button class="btn ligne" id="btn-replay">Rejouer</button><button class="btn rouge" id="btn-defi-perdu" hidden>Défie un ami</button></div>
       </div>
-      <p class="more"><a href="/go/">Être prévenu de la première vraie vente →</a></p>
     </section>
   </main>
 
@@ -377,7 +416,7 @@
     <p><strong>Directeur de la publication :</strong> Nicolas Butez</p>
     <p><strong>Hébergement :</strong> GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>
       Données : Google Firebase (Google Ireland Ltd., Dublin, Irlande), serveurs en Europe.</p>
-    <p><strong>Le jeu :</strong> c'est une simulation gratuite. Aucun achat, aucun paiement, aucun article envoyé. Les articles et leurs prix sont des exemples. Le robot est un programme : ce n'est pas un vrai acheteur. Dans le jeu, le prix baisse 2 fois plus vite que sur le vrai site (−0,10 € toutes les 200 ms au lieu de −0,05 €).</p>
+    <p><strong>Le jeu :</strong> c'est une simulation gratuite. Aucun achat, aucun paiement, aucun article envoyé. Les articles et leurs prix sont des exemples. Le robot est un programme : ce n'est pas un vrai acheteur. Dans le jeu, le prix baisse 10 fois plus vite que sur le vrai site (−0,50 € toutes les 200 ms au lieu de −0,05 €), pour qu'une partie dure moins de 20 secondes.</p>
     <button class="close" onclick="this.closest('dialog').close()">Fermer</button>
   </dialog>
 
@@ -396,18 +435,19 @@
   <script>
   (function () {
     // ✏️ ARTICLES D'EXEMPLE : modifier ici (prix en euros, image dans /images).
-    // Un article par thème du menu déroulant. Au vrai rythme (0,25 €/s), 30 € de baisse = 2 min au plus.
+    // Un article par thème du menu déroulant. Dans le jeu (2,50 €/s), 50 € de baisse = 20 s au plus.
     var ARTICLES = [
       { id: 'veste-jean', theme: 'Vintage', nom: "Veste en jean Levi's 501 · Années 90", cat: 'Vintage', img: '/images/veste-jean.webp',
         depart: 85, mini: 35, partage: 'une veste en jean', ce: 'cette veste en jean' },
       { id: 'jordan-1', theme: 'Sneakers', nom: 'Air Jordan 1 Mid · Chicago', cat: 'Sneakers', img: '/jeu/photos/jordan1.jpg',
-        depart: 175, mini: 95, partage: 'une paire de Jordan 1', ce: 'ces Jordan 1' },
+        depart: 175, mini: 125, partage: 'une paire de Jordan 1', ce: 'ces Jordan 1' },
       { id: 'coffret-pokemon', theme: 'Collection', nom: "Coffret Pokémon · Dresseur d'élite", cat: 'Collection', img: '/jeu/photos/coffret-pokemon.jpg',
         depart: 65, mini: 32, partage: 'un coffret Pokémon', ce: 'ce coffret Pokémon' },
       { id: 'chaine-doree', theme: 'Bijoux', nom: 'Chaîne dorée · Plaqué or 18 carats', cat: 'Bijoux', img: '/jeu/photos/chaine-doree.jpg',
         depart: 45, mini: 18, partage: 'une chaîne dorée', ce: 'cette chaîne dorée' }
     ];
-    var PAS = 0.10, INTERVALLE = 200; // 2× plus vite que le vrai site (0,05 €), car les écarts de prix sont réels
+    var PAS = 0.50, INTERVALLE = 200; // 10× plus vite que le vrai site (0,05 €) : une partie dure 20 s au plus
+    var ROBOT_MIN_S = 12, ROBOT_MAX_S = 18; // le robot bloque entre 12 et 18 s (plus tôt si l'article atteint son minimum avant)
     var SITE = 'blockandpay.fr/jeu';
 
     // Aperçu (hors blockandpay.fr) : les données sont marquées test:true
@@ -456,6 +496,23 @@
       $('c-img').src = choisi.src; $('c-img').alt = choisi.nom; $('c-name').textContent = choisi.nom;
       $('c-dep').textContent = eurosCourt(choisi.depart); $('c-min').textContent = eurosCourt(choisi.mini);
     }
+    // Défi reçu par lien : ?defi=<article>&prix=<prix>&de=<prénom>
+    var defi = null;
+    function nettoyerPrenom(v) { return String(v || '').replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' -]/g, '').trim().slice(0, 20); }
+    try {
+      var q = new URLSearchParams(location.search), da = q.get('defi');
+      for (var i = 0; i < ARTICLES.length; i++) if (ARTICLES[i].id === da) {
+        var dp = parseFloat(q.get('prix'));
+        defi = { a: ARTICLES[i], prix: !isNaN(dp) && dp > 0 && dp < 10000 ? Math.round(dp * 100) / 100 : 0, de: nettoyerPrenom(q.get('de')) };
+        sel.value = i; break;
+      }
+    } catch (e) { defi = null; }
+    if (defi) {
+      var qui = defi.de || 'Votre ami';
+      $('defi-txt').textContent = defi.prix ? qui + ' a bloqué à ' + euros(defi.prix) + '. À toi de jouer !' : qui + ' te défie. À toi de jouer !';
+      $('defi-banner').hidden = false;
+      $('btn-play').textContent = 'Relever le défi';
+    }
     sel.addEventListener('change', apercu); apercu();
     $('btn-play').addEventListener('click', function () { start(choisi); });
 
@@ -466,12 +523,14 @@
       return Math.max(partie.a.mini, Math.round((partie.a.depart - pas * PAS) * 100) / 100);
     }
     function start(a) {
-      // Prix secret du robot : entre 40 % et 85 % de la baisse totale, arrondi aux 0,10 €
-      // (assez patient pour qu'on puisse gagner à un bon prix)
-      var range = a.depart - a.mini;
-      var r = a.depart - range * (0.40 + Math.random() * 0.45);
-      r = Math.round(r * 10) / 10;
-      partie = { a: a, robot: r, t0: 0, fini: false, ref: db ? db.ref('jeu/parties').push() : null };
+      // Prix secret du robot : il bloque entre 12 et 18 s. Si l'article atteint son minimum avant,
+      // il bloque entre 55 % et 90 % de la baisse totale. Prix sur un palier de 0,50 €.
+      var dureeTotale = (a.depart - a.mini) / PAS * INTERVALLE / 1000; // secondes
+      var tRobot = ROBOT_MIN_S + Math.random() * (ROBOT_MAX_S - ROBOT_MIN_S);
+      if (tRobot > dureeTotale * 0.9) tRobot = dureeTotale * (0.55 + Math.random() * 0.35);
+      var r = Math.max(a.mini + PAS, a.depart - Math.floor(tRobot * 1000 / INTERVALLE) * PAS);
+      r = Math.round(r * 100) / 100;
+      partie = { a: a, robot: r, t0: 0, fini: false, defi: defi && defi.a === a ? defi : null, ref: db ? db.ref('jeu/parties').push() : null };
       $('p-img').src = a.src; $('p-img').alt = a.nom;
       $('p-name').textContent = a.nom; $('p-cat').textContent = a.cat;
       $('p-old').textContent = ''; $('p-pct').textContent = '';
@@ -483,7 +542,7 @@
       $('p-tag').classList.remove('bloque'); $('p-stamp').textContent = 'BLOQUÉ';
       $('p-count').hidden = false;
       show('s-play');
-      if (partie.ref) save(partie.ref, { article: a.id, depart: a.depart, mini: a.mini, prixRobot: r, appareil: appareil, debut: TS(), test: !ENLIGNE }).catch(function () {});
+      if (partie.ref) save(partie.ref, { article: a.id, depart: a.depart, mini: a.mini, prixRobot: r, appareil: appareil, debut: TS(), test: !ENLIGNE, defi: !!partie.defi, defiPrix: partie.defi && partie.defi.prix ? partie.defi.prix : 0 }).catch(function () {});
       var n = 3; $('p-count-n').textContent = n;
       var cd = setInterval(function () {
         n--;
@@ -526,9 +585,6 @@
     }
 
     // ---------- Écran 3 : résultat ----------
-    function texteDePartage() {
-      return "Sur le jeu Block&Pay, j'ai eu " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + " 😎 Le prix baisse en direct : tu attends ou tu bloques ? " + SITE;
-    }
     function showResult() {
       var a = partie.a, win = partie.gagnant === 'joueur';
       $('r-win').hidden = !win; $('r-lose').hidden = win;
@@ -536,11 +592,23 @@
         $('r-price').textContent = euros(partie.prix);
         $('r-sub').textContent = 'Au prix qui vous convenait. Départ ' + eurosCourt(a.depart) + ', le robot attendait encore.';
         $('r-img').src = a.src; $('r-name').textContent = a.nom;
-        $('share-text').textContent = texteDePartage();
       } else {
         $('r-lose-sub').textContent = 'Il a bloqué cet article à ' + euros(partie.prix) + '.';
       }
-      $('share-msg').textContent = '';
+      $('share-msg').textContent = ''; $('share-text').hidden = true;
+      // Défi reçu : on rappelle le prix de l'ami
+      var d = partie.defi;
+      $('r-defi').hidden = !(d && d.prix);
+      if (d && d.prix) {
+        var qui = d.de || 'Votre ami';
+        $('r-defi').textContent = win ? qui + ' avait bloqué à ' + euros(d.prix) + '. Vous, à ' + euros(partie.prix) + '.'
+          : qui + ' avait bloqué à ' + euros(d.prix) + '.';
+      }
+      $('share-intro').textContent = 'Envoyez-leur votre prix : ils jouent le même article.';
+      $('btn-carte').hidden = !win;
+      $('btn-defi-perdu').hidden = win;
+      document.querySelector('#end-btns .duo').classList.toggle('solo', win);
+      wlPreparer();
       quizPreparer();
       // Gagné : questionnaire complet la 1re fois (ou reprise là où il s'était arrêté), puis une seule question rapide.
       // Perdu : bouton « Donner mon avis » tant que le questionnaire complet n'a pas été fait.
@@ -553,6 +621,12 @@
     }
     $('btn-opinion').addEventListener('click', function () { $('quiz').hidden = false; this.hidden = true; $('quiz').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('btn-replay').addEventListener('click', function () { partie = null; show('s-choose'); });
+    // Perdu : « Défie un ami » ouvre le bloc de partage (prénom puis envoi)
+    $('btn-defi-perdu').addEventListener('click', function () {
+      $('share-intro').textContent = 'Envoyez-leur le même article : battront-ils le robot ?';
+      $('share-block').hidden = false;
+      $('share-block').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
 
     // ---------- Questionnaire : une question par écran ----------
     // Chaque réponse est enregistrée tout de suite dans jeu/reponses (même si le joueur s'arrête en route).
@@ -577,7 +651,8 @@
       var fait = lireProgres();
       rapide = fait >= ETAPE_EMAIL;
       if (rapide) suite = [2]; // déjà répondu : une seule question, liée à cette partie
-      else { suite = []; for (var n = fait + 1; n <= ETAPE_EMAIL; n++) suite.push(n); }
+      else { suite = []; for (var n = fait + 1; n <= ETAPE_EMAIL; n++) if (n !== ETAPE_EMAIL || !dejaInscrit()) suite.push(n); }
+      if (!suite.length) { rapide = true; suite = [2]; }
       idx = 0; montrer();
     }
     function montrer() {
@@ -603,6 +678,7 @@
       var n = suite[idx];
       if (!rapide) ecrireProgres(n);
       idx++;
+      if (!rapide && idx === suite.length - 1 && suite[idx] === ETAPE_EMAIL && dejaInscrit()) { ecrireProgres(ETAPE_EMAIL); idx++; }
       if (idx < suite.length) { montrer(); $('quiz').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       else terminer(false);
     }
@@ -669,16 +745,134 @@
         .catch(function () { msg.className = 'msg err'; msg.textContent = 'Oups, l’envoi n’a pas fonctionné. Réessayez ou écrivez à contact@blockandpay.fr.'; btn.disabled = false; });
     });
 
-    // ---------- Partage ----------
+    // ---------- Défi entre amis ----------
+    try { $('defi-prenom').value = nettoyerPrenom(localStorage.getItem('bp_jeu_prenom')); } catch (e) {}
+    function lienDefi() {
+      var base = ENLIGNE ? 'https://blockandpay.fr/jeu/' : location.origin + location.pathname;
+      var q = 'defi=' + encodeURIComponent(partie.a.id);
+      if (partie.gagnant === 'joueur') q += '&prix=' + partie.prix.toFixed(2);
+      var de = nettoyerPrenom($('defi-prenom').value);
+      if (de) q += '&de=' + encodeURIComponent(de);
+      return base + '?' + q;
+    }
+    function texteDePartage() {
+      var debut = partie.gagnant === 'joueur'
+        ? "J'ai remporté " + partie.a.partage + ' à ' + eurosCourt(partie.prix) + ", au prix qui me convenait 😎 Et toi, tu bloques à combien ?"
+        : 'Le robot m’a battu sur ' + partie.a.partage + ' 🤖 Et toi, tu bloques à combien ?';
+      return debut + ' ' + lienDefi();
+    }
+    function noterPartage(moyen) { if (partie && partie.ref) save(partie.ref, { partage: moyen }, true).catch(function () {}); }
     $('btn-share').addEventListener('click', function () {
+      var de = nettoyerPrenom($('defi-prenom').value);
+      try { if (de) localStorage.setItem('bp_jeu_prenom', de); } catch (e) {}
       var texte = texteDePartage(), m = $('share-msg');
-      var note = function (moyen) { if (partie && partie.ref) save(partie.ref, { partage: moyen }, true).catch(function () {}); };
+      $('share-text').textContent = texte;
       if (navigator.share) {
-        navigator.share({ text: texte }).then(function () { note('partage'); }).catch(function () {});
+        navigator.share({ text: texte }).then(function () { noterPartage('defi'); }).catch(function () {});
       } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(texte).then(function () { m.textContent = 'Texte copié ! Collez-le où vous voulez.'; note('copie'); },
-          function () { $('share-text').hidden = false; m.textContent = 'Copiez le texte ci-dessus pour le partager.'; });
-      } else { $('share-text').hidden = false; m.textContent = 'Copiez le texte ci-dessus pour le partager.'; }
+        navigator.clipboard.writeText(texte).then(function () { m.textContent = 'Défi copié ! Collez-le dans un message à vos amis.'; noterPartage('defi-copie'); },
+          function () { $('share-text').hidden = false; m.textContent = 'Copiez le texte ci-dessus pour l’envoyer.'; });
+      } else { $('share-text').hidden = false; m.textContent = 'Copiez le texte ci-dessus pour l’envoyer.'; }
+    });
+
+    // ---------- Carte story 1080 × 1920 ----------
+    function chargerImage(src) { return new Promise(function (ok, ko) { var i = new Image(); i.crossOrigin = 'anonymous'; i.onload = function () { ok(i); }; i.onerror = ko; i.src = src; }); }
+    function fabriquerCarte() {
+      var polices = ['400 80px "Archivo Black"', '700 80px "Courier Prime"', '400 40px "Courier Prime"', '600 40px Inter'];
+      return Promise.all(polices.map(function (f) { return document.fonts ? document.fonts.load(f).catch(function () {}) : null; }))
+        .then(function () { return chargerImage(partie.a.src); })
+        .then(function (img) {
+          var W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+          var x = c.getContext('2d');
+          var NOIR = '#141414', CREME = '#F6F0E4', KRAFT = '#D9C4A0', ROUGE = '#C8202A';
+          x.fillStyle = NOIR; x.fillRect(0, 0, W, H);
+          // Logo : étiquette avec B rayé + BLOCK&PAY
+          x.save(); x.translate(270, 150); x.scale(3, 3);
+          x.fillStyle = CREME; x.beginPath(); x.moveTo(14, 3); x.lineTo(51, 3); x.lineTo(51, 37); x.lineTo(14, 37); x.lineTo(2, 20); x.closePath(); x.fill();
+          x.fillStyle = NOIR; x.beginPath(); x.arc(11, 20, 3.2, 0, Math.PI * 2); x.fill();
+          x.font = '400 24px "Archivo Black", "Arial Black", sans-serif'; x.fillText('B', 20, 30);
+          x.strokeStyle = ROUGE; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(33, 31); x.lineTo(49, 9); x.stroke();
+          x.restore();
+          x.font = '400 64px "Archivo Black", "Arial Black", sans-serif'; x.textBaseline = 'alphabetic';
+          var lx = 450, ly = 236;
+          x.fillStyle = CREME; x.fillText('BLOCK', lx, ly); lx += x.measureText('BLOCK').width;
+          x.fillStyle = ROUGE; x.fillText('&', lx, ly); lx += x.measureText('&').width;
+          x.fillStyle = CREME; x.fillText('PAY', lx, ly);
+          // Zone kraft + photo façon polaroïd
+          x.fillStyle = KRAFT; x.fillRect(60, 340, W - 120, 1180);
+          x.save(); x.translate(W / 2, 760); x.rotate(-2.5 * Math.PI / 180);
+          x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 30; x.shadowOffsetY = 10;
+          x.fillStyle = '#fff'; x.fillRect(-330, -330, 660, 720); x.shadowColor = 'transparent';
+          var bw = 610, bh = 610, s = Math.min(bw / img.width, bh / img.height);
+          x.fillStyle = '#E8E8E8'; x.fillRect(-305, -305, bw, bh);
+          x.drawImage(img, -img.width * s / 2, -img.height * s / 2, img.width * s, img.height * s);
+          x.restore();
+          // Étiquette crème
+          var ty = 1150, th = 330;
+          x.fillStyle = CREME; x.beginPath(); x.moveTo(150, ty); x.lineTo(W - 110, ty); x.lineTo(W - 110, ty + th); x.lineTo(150, ty + th); x.lineTo(100, ty + th / 2); x.closePath(); x.fill();
+          x.fillStyle = NOIR; x.beginPath(); x.arc(135, ty + th / 2, 12, 0, Math.PI * 2); x.fill();
+          x.fillStyle = NOIR; x.font = '700 34px "Courier Prime", "Courier New", monospace';
+          x.fillText((partie.a.cat + ' · article d’exemple').toUpperCase(), 190, ty + 70);
+          x.font = '400 62px "Archivo Black", "Arial Black", sans-serif'; x.fillText('J’AI BLOQUÉ À', 190, ty + 160);
+          x.font = '700 104px "Courier Prime", "Courier New", monospace'; x.fillText(euros(partie.prix) + ' 🔒', 186, ty + 280);
+          // Tampon BLOQUÉ
+          x.save(); x.translate(W - 250, 470); x.rotate(-10 * Math.PI / 180);
+          x.strokeStyle = ROUGE; x.lineWidth = 9; x.strokeRect(-165, -55, 330, 110);
+          x.fillStyle = ROUGE; x.font = '400 64px "Archivo Black", "Arial Black", sans-serif'; x.textAlign = 'center'; x.fillText('BLOQUÉ', 0, 24);
+          x.restore();
+          // Bas : appel + adresse + mention
+          x.textAlign = 'center'; x.fillStyle = CREME;
+          x.font = '400 60px "Archivo Black", "Arial Black", sans-serif'; x.fillText('ET TOI, TU BLOQUES', W / 2, 1615); x.fillText('À COMBIEN ?', W / 2, 1690);
+          x.fillStyle = ROUGE; x.font = '700 58px "Courier Prime", "Courier New", monospace'; x.fillText('blockandpay.fr/jeu', W / 2, 1785);
+          x.fillStyle = '#9a9388'; x.font = '400 32px "Courier Prime", "Courier New", monospace'; x.fillText('Jeu · aucun achat réel', W / 2, 1860);
+          return new Promise(function (ok) { c.toBlob(ok, 'image/png'); });
+        });
+    }
+    $('btn-carte').addEventListener('click', function () {
+      var m = $('share-msg'), btn = this; btn.disabled = true; m.textContent = 'Création de la carte…';
+      fabriquerCarte().then(function (blob) {
+        btn.disabled = false; m.textContent = '';
+        var nom = 'block-and-pay-' + partie.a.id + '.png';
+        var fichier = null; try { fichier = new File([blob], nom, { type: 'image/png' }); } catch (e) {}
+        if (fichier && appareil === 'mobile' && navigator.canShare && navigator.canShare({ files: [fichier] })) {
+          navigator.share({ files: [fichier] }).then(function () { noterPartage('carte'); }).catch(function () {});
+          return;
+        }
+        var url = URL.createObjectURL(blob), lien = document.createElement('a');
+        lien.href = url; lien.download = nom; document.body.appendChild(lien); lien.click(); lien.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        m.textContent = 'Carte téléchargée : publiez-la en story !'; noterPartage('carte');
+      }).catch(function () { btn.disabled = false; m.textContent = 'Oups, la carte n’a pas pu être créée.'; });
+    });
+
+    // ---------- Liste d'attente sous le résultat ----------
+    function dejaInscrit() { try { return localStorage.getItem('bp_waitlist') === '1'; } catch (e) { return false; } }
+    function wlPreparer() {
+      var ok = dejaInscrit();
+      $('wl-form').hidden = ok; $('wl-msg').className = 'msg';
+      $('wl-msg').textContent = ok ? 'Vous êtes inscrit ✓ On vous prévient avant la première vraie vente.' : '';
+      $('wl-btn').disabled = false;
+    }
+    $('wl-consent').addEventListener('change', function () { $('wl-msg').textContent = ''; });
+    $('wl').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var msg = $('wl-msg');
+      if ($('wl-hp').value) return;
+      var email = $('wl-email').value.trim().toLowerCase(), consent = $('wl-consent').checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) { msg.className = 'msg err'; msg.textContent = 'Entrez une adresse e-mail valide.'; return; }
+      if (!consent) { msg.className = 'msg err'; msg.textContent = 'Cochez la case pour qu’on puisse vous prévenir.'; return; }
+      if (!db) { msg.className = 'msg err'; msg.textContent = 'Inscription momentanément indisponible. Écrivez-nous à contact@blockandpay.fr.'; return; }
+      var btn = $('wl-btn'); btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Envoi…';
+      // Mêmes champs que la liste d'attente de l'accueil et de /go
+      save(db.ref('waitlist').push(), { email: email, role: 'acheteur', ts: TS(), consent: true })
+        .then(function () {
+          try { localStorage.setItem('bp_waitlist', '1'); } catch (e) {}
+          if (partie && partie.ref) save(partie.ref, { inscrit: true }, true).catch(function () {});
+          $('wl-form').hidden = true; msg.textContent = 'C’est noté ! Vous serez prévenu avant la première vraie vente.';
+          // Le questionnaire ne redemandera pas l'e-mail
+          if (suite[suite.length - 1] === ETAPE_EMAIL && suite[idx] !== ETAPE_EMAIL) suite.pop();
+        })
+        .catch(function () { msg.className = 'msg err'; msg.textContent = 'Oups, l’inscription n’a pas fonctionné. Réessayez.'; btn.disabled = false; });
     });
 
     window.openDlg = function (id) { var d = $(id); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
